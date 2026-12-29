@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn Variable", system-ui, sans-serif;
+  --color-plane: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-ink: #16202b;
+  --color-muted: #566270;
+  --color-line: #dfe4ea;
+  --color-accent: #1b5fb4;
+  --color-accent-soft: #e6effa;
+  --color-danger: #b42324;
+  --color-danger-soft: #fcebea;
+  --color-todo: #a3acb8;
+  --color-progress: #257de0;
+  --color-done: #00b894;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body { background: var(--color-plane); color: var(--color-ink); line-height: 1.75; }
+  button:not(:disabled), select, summary { cursor: pointer; }
+  select {
+    appearance: none;
+    background: var(--color-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23566270' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat left 0.625rem center;
+  }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+.mock-data/
+.env
+.env.local
+*.log
+.DS_Store

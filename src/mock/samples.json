@@ -1,0 +1,1481 @@
+{
+ "POST /auth/register": {
+  "example": "POST /api/auth/register",
+  "body": {
+   "first_name": "لیلا",
+   "last_name": "نادری",
+   "email": "leila@example.com",
+   "password": "Leila@12345"
+  },
+  "status": 201,
+  "response": {
+   "message": "با موفقیت ثبت نام کردید",
+   "user": {
+    "first_name": "لیلا",
+    "last_name": "نادری",
+    "email": "leila@example.com",
+    "role": "member",
+    "id": 9,
+    "createdAt": "2026-12-29T18:21:44.368Z",
+    "updatedAt": "2026-12-29T18:21:44.368Z"
+   },
+   "accessToken": "<token>",
+   "refreshToken": "<token>"
+  }
+ },
+ "POST /auth/login": {
+  "example": "POST /api/auth/login",
+  "body": {
+   "email": "admin@taskora.dev",
+   "password": "Taskora@123"
+  },
+  "status": 200,
+  "response": {
+   "message": "ورود با موفقیت بود",
+   "user": {
+    "id": 1,
+    "first_name": "نیلوفر",
+    "last_name": "شریفی",
+    "email": "admin@taskora.dev",
+    "role": "admin",
+    "createdAt": "2026-10-30T06:30:00.000Z",
+    "updatedAt": "2026-10-30T06:30:00.000Z"
+   },
+   "accessToken": "<token>",
+   "refreshToken": "<token>"
+  }
+ },
+ "POST /auth/refresh": {
+  "example": "POST /api/auth/refresh",
+  "body": null,
+  "status": 200,
+  "response": {
+   "message": "نشست تمدید شد",
+   "accessToken": "<token>"
+  }
+ },
+ "POST /auth/logout": {
+  "example": "POST /api/auth/logout",
+  "body": null,
+  "status": 200,
+  "response": {
+   "message": "با موفقیت از حساب کاربری خارج شدید"
+  }
+ },
+ "GET /auth/me": {
+  "example": "GET /api/auth/me",
+  "body": null,
+  "status": 200,
+  "response": {
+   "user": {
+    "id": 1,
+    "first_name": "نیلوفر",
+    "last_name": "شریفی",
+    "email": "admin@taskora.dev",
+    "role": "admin",
+    "createdAt": "2026-10-30T06:30:00.000Z",
+    "updatedAt": "2026-10-30T06:30:00.000Z",
+    "stats": {
+     "total": 0,
+     "todo": 0,
+     "in_progress": 0,
+     "done": 0,
+     "overdue": 0,
+     "progress": 0
+    }
+   }
+  }
+ },
+ "PATCH /auth/me": {
+  "example": "PATCH /api/auth/me",
+  "body": {
+   "first_name": "نیلوفر"
+  },
+  "status": 200,
+  "response": {
+   "message": "پروفایل ویرایش شد",
+   "user": {
+    "id": 1,
+    "first_name": "نیلوفر",
+    "last_name": "شریفی",
+    "email": "admin@taskora.dev",
+    "role": "admin",
+    "createdAt": "2026-10-30T06:30:00.000Z",
+    "updatedAt": "2026-12-29T18:21:45.175Z",
+    "stats": {
+     "total": 0,
+     "todo": 0,
+     "in_progress": 0,
+     "done": 0,
+     "overdue": 0,
+     "progress": 0
+    }
+   }
+  }
+ },
+ "PATCH /auth/password": {
+  "example": "PATCH /api/auth/password",
+  "body": {
+   "current_password": "Taskora@123",
+   "new_password": "Taskora@456"
+  },
+  "status": 200,
+  "response": {
+   "message": "رمز عبور تغییر کرد"
+  }
+ },
+ "GET /dashboard": {
+  "example": "GET /api/dashboard?days=7",
+  "body": null,
+  "status": 200,
+  "response": {
+   "summary": {
+    "projects": 6,
+    "members": 8,
+    "tasks": 38,
+    "open_tasks": 26,
+    "overdue_tasks": 5,
+    "completion_rate": 32
+   },
+   "tasks_by_status": [
+    {
+     "status": "todo",
+     "count": 15
+    },
+    {
+     "status": "in_progress",
+     "count": 11
+    }
+   ],
+   "tasks_by_priority": [
+    {
+     "priority": "high",
+     "count": 9
+    },
+    {
+     "priority": "medium",
+     "count": 11
+    }
+   ],
+   "completed_trend": [
+    {
+     "date": "2026-12-23",
+     "count": 2
+    },
+    {
+     "date": "2026-12-24",
+     "count": 1
+    }
+   ],
+   "overdue_tasks": [
+    {
+     "id": 19,
+     "title": "کندی گزارش سالانه",
+     "description": "کندی گزارش سالانه در پروژه‌ی «سامانه‌ی گزارش فروش». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.",
+     "status": "in_progress",
+     "priority": "high",
+     "due_date": "2026-12-24",
+     "project_id": 3,
+     "assignee_id": 2,
+     "createdAt": "2026-12-03T05:52:00.000Z",
+     "updatedAt": "2026-12-03T05:52:00.000Z",
+     "deletedAt": null,
+     "is_overdue": true,
+     "project": {
+      "id": 3,
+      "title": "سامانه‌ی گزارش فروش"
+     },
+     "assignee": {
+      "id": 2,
+      "first_name": "آرش",
+      "last_name": "کاویانی",
+      "email": "arash@taskora.dev"
+     },
+     "tags": [
+      {
+       "id": 8,
+       "name": "کارایی",
+       "color": "#A16207"
+      }
+     ],
+     "comments_count": 1
+    },
+    {
+     "id": 12,
+     "title": "ارسال پیامک یادآوری",
+     "description": "ارسال پیامک یادآوری در پروژه‌ی «اپلیکیشن رزرو کلینیک». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.",
+     "status": "in_progress",
+     "priority": "medium",
+     "due_date": "2026-12-25",
+     "project_id": 2,
+     "assignee_id": 8,
+     "createdAt": "2026-11-27T05:34:00.000Z",
+     "updatedAt": "2026-11-27T05:34:00.000Z",
+     "deletedAt": null,
+     "is_overdue": true,
+     "project": {
+      "id": 2,
+      "title": "اپلیکیشن رزرو کلینیک"
+     },
+     "assignee": {
+      "id": 8,
+      "first_name": "کیان",
+      "last_name": "مرادی",
+      "email": "kian@taskora.dev"
+     },
+     "tags": [
+      {
+       "id": 1,
+       "name": "بک‌اند",
+       "color": "#1D4ED8"
+      }
+     ],
+     "comments_count": 0
+    }
+   ],
+   "member_performance": [
+    {
+     "user": {
+      "id": 5,
+      "first_name": "الهام",
+      "last_name": "صادقیان",
+      "email": "elham@taskora.dev"
+     },
+     "total": 5,
+     "todo": 1,
+     "in_progress": 1,
+     "done": 3,
+     "overdue": 0,
+     "progress": 60
+    },
+    {
+     "user": {
+      "id": 6,
+      "first_name": "سینا",
+      "last_name": "فرهمند",
+      "email": "sina@taskora.dev"
+     },
+     "total": 5,
+     "todo": 2,
+     "in_progress": 0,
+     "done": 3,
+     "overdue": 0,
+     "progress": 60
+    }
+   ],
+   "project_progress": [
+    {
+     "id": 3,
+     "title": "سامانه‌ی گزارش فروش",
+     "total": 6,
+     "todo": 2,
+     "in_progress": 1,
+     "done": 3,
+     "overdue": 1,
+     "progress": 50
+    },
+    {
+     "id": 4,
+     "title": "وب‌سایت معرفی شرکت",
+     "total": 6,
+     "todo": 2,
+     "in_progress": 2,
+     "done": 2,
+     "overdue": 0,
+     "progress": 33
+    }
+   ],
+   "recent_activities": [
+    {
+     "id": 138,
+     "action": "comment.created",
+     "meta": {},
+     "createdAt": "2026-12-29T10:30:00.000Z",
+     "user": {
+      "id": 6,
+      "first_name": "سینا",
+      "last_name": "فرهمند",
+      "email": "sina@taskora.dev"
+     },
+     "project": {
+      "id": 6,
+      "title": "باشگاه مشتریان"
+     },
+     "task": {
+      "id": 37,
+      "title": "تولید کد تخفیف یک‌بارمصرف"
+     }
+    },
+    {
+     "id": 137,
+     "action": "comment.created",
+     "meta": {},
+     "createdAt": "2026-12-29T09:30:00.000Z",
+     "user": {
+      "id": 6,
+      "first_name": "سینا",
+      "last_name": "فرهمند",
+      "email": "sina@taskora.dev"
+     },
+     "project": {
+      "id": 6,
+      "title": "باشگاه مشتریان"
+     },
+     "task": {
+      "id": 38,
+      "title": "صفحه‌ی تاریخچه‌ی امتیاز"
+     }
+    }
+   ]
+  }
+ },
+ "GET /project": {
+  "example": "GET /api/project?limit=2",
+  "body": null,
+  "status": 200,
+  "response": {
+   "projectList": [
+    {
+     "id": 6,
+     "title": "باشگاه مشتریان",
+     "description": "امتیازدهی خرید، سطح‌بندی مشتری و کد تخفیف اختصاصی.",
+     "user_id": 6,
+     "createdAt": "2026-12-20T07:03:00.000Z",
+     "updatedAt": "2026-12-20T07:03:00.000Z",
+     "deletedAt": null,
+     "owner": {
+      "id": 6,
+      "first_name": "سینا",
+      "last_name": "فرهمند",
+      "email": "sina@taskora.dev"
+     },
+     "members_count": 2,
+     "stats": {
+      "total": 5,
+      "todo": 2,
+      "in_progress": 2,
+      "done": 1,
+      "overdue": 0,
+      "progress": 20
+     }
+    },
+    {
+     "id": 5,
+     "title": "زیرساخت و امنیت",
+     "description": "پشتیبان‌گیری، مانیتورینگ و سخت‌سازی سرویس‌های مشترک.",
+     "user_id": 1,
+     "createdAt": "2026-12-07T06:44:00.000Z",
+     "updatedAt": "2026-12-07T06:44:00.000Z",
+     "deletedAt": null,
+     "owner": {
+      "id": 1,
+      "first_name": "نیلوفر",
+      "last_name": "شریفی",
+      "email": "admin@taskora.dev"
+     },
+     "members_count": 3,
+     "stats": {
+      "total": 6,
+      "todo": 2,
+      "in_progress": 2,
+      "done": 2,
+      "overdue": 1,
+      "progress": 33
+     }
+    }
+   ],
+   "pagination": {
+    "page": 1,
+    "limit": 2,
+    "total": 6,
+    "total_pages": 3
+   }
+  }
+ },
+ "POST /project": {
+  "example": "POST /api/project",
+  "body": {
+   "title": "پروژه‌ی نمونه",
+   "description": "توضیح کوتاه"
+  },
+  "status": 201,
+  "response": {
+   "message": "پروژه با موفقیت ساخته شد",
+   "project": {
+    "title": "پروژه‌ی نمونه",
+    "description": "توضیح کوتاه",
+    "user_id": 1,
+    "id": 7,
+    "createdAt": "2026-12-29T18:21:45.869Z",
+    "updatedAt": "2026-12-29T18:21:45.869Z",
+    "deletedAt": null,
+    "owner": {
+     "id": 1,
+     "first_name": "نیلوفر",
+     "last_name": "شریفی",
+     "email": "admin@taskora.dev"
+    },
+    "members_count": 0,
+    "stats": {
+     "total": 0,
+     "todo": 0,
+     "in_progress": 0,
+     "done": 0,
+     "overdue": 0,
+     "progress": 0
+    }
+   }
+  }
+ },
+ "GET /project/:projectId": {
+  "example": "GET /api/project/6",
+  "body": null,
+  "status": 200,
+  "response": {
+   "project": {
+    "id": 6,
+    "title": "باشگاه مشتریان",
+    "description": "امتیازدهی خرید، سطح‌بندی مشتری و کد تخفیف اختصاصی.",
+    "user_id": 6,
+    "createdAt": "2026-12-20T07:03:00.000Z",
+    "updatedAt": "2026-12-20T07:03:00.000Z",
+    "deletedAt": null,
+    "owner": {
+     "id": 6,
+     "first_name": "سینا",
+     "last_name": "فرهمند",
+     "email": "sina@taskora.dev"
+    },
+    "members_count": 2,
+    "stats": {
+     "total": 5,
+     "todo": 2,
+     "in_progress": 2,
+     "done": 1,
+     "overdue": 0,
+     "progress": 20
+    },
+    "members": [
+     {
+      "id": 2,
+      "first_name": "آرش",
+      "last_name": "کاویانی",
+      "email": "arash@taskora.dev",
+      "joinedAt": "2026-12-21T06:46:00.000Z",
+      "stats": {
+       "total": 2,
+       "todo": 1,
+       "in_progress": 1,
+       "done": 0,
+       "overdue": 0,
+       "progress": 0
+      }
+     }
+    ],
+    "tasks": [
+     {
+      "id": 38,
+      "title": "صفحه‌ی تاریخچه‌ی امتیاز",
+      "description": "صفحه‌ی تاریخچه‌ی امتیاز در پروژه‌ی «باشگاه مشتریان». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.",
+      "status": "todo",
+      "priority": "low",
+      "due_date": "2027-01-17",
+      "project_id": 6,
+      "assignee_id": null,
+      "createdAt": "2026-12-26T06:21:00.000Z",
+      "updatedAt": "2026-12-26T06:21:00.000Z",
+      "deletedAt": null,
+      "is_overdue": false,
+      "project": {
+       "id": 6,
+       "title": "باشگاه مشتریان"
+      },
+      "assignee": null,
+      "tags": [
+       {
+        "id": 2,
+        "name": "فرانت‌اند",
+        "color": "#0F766E"
+       }
+      ],
+      "comments_count": 2
+     }
+    ],
+    "recent_activities": [
+     {
+      "id": 138,
+      "action": "comment.created",
+      "meta": {},
+      "createdAt": "2026-12-29T10:30:00.000Z",
+      "user": {
+       "id": 6,
+       "first_name": "سینا",
+       "last_name": "فرهمند",
+       "email": "sina@taskora.dev"
+      },
+      "project": {
+       "id": 6,
+       "title": "باشگاه مشتریان"
+      },
+      "task": {
+       "id": 37,
+       "title": "تولید کد تخفیف یک‌بارمصرف"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PATCH /project/:projectId": {
+  "example": "PATCH /api/project/6",
+  "body": {
+   "title": "باشگاه مشتریان وفادار"
+  },
+  "status": 200,
+  "response": {
+   "message": "پروژه با موفقیت ویرایش شد",
+   "project": {
+    "id": 6,
+    "title": "باشگاه مشتریان وفادار",
+    "description": "امتیازدهی خرید، سطح‌بندی مشتری و کد تخفیف اختصاصی.",
+    "user_id": 6,
+    "createdAt": "2026-12-20T07:03:00.000Z",
+    "updatedAt": "2026-12-29T18:21:46.123Z",
+    "deletedAt": null,
+    "owner": {
+     "id": 6,
+     "first_name": "سینا",
+     "last_name": "فرهمند",
+     "email": "sina@taskora.dev"
+    },
+    "members_count": 2,
+    "stats": {
+     "total": 5,
+     "todo": 2,
+     "in_progress": 2,
+     "done": 1,
+     "overdue": 0,
+     "progress": 20
+    }
+   }
+  }
+ },
+ "DELETE /project/:projectId": {
+  "example": "DELETE /api/project/6",
+  "body": null,
+  "status": 200,
+  "response": {
+   "message": "پروژه حذف شد",
+   "result": 1
+  }
+ },
+ "GET /project/:projectId/members": {
+  "example": "GET /api/project/6/members",
+  "body": null,
+  "status": 200,
+  "response": {
+   "members": [
+    {
+     "id": 2,
+     "first_name": "آرش",
+     "last_name": "کاویانی",
+     "email": "arash@taskora.dev",
+     "joinedAt": "2026-12-21T06:46:00.000Z",
+     "stats": {
+      "total": 2,
+      "todo": 1,
+      "in_progress": 1,
+      "done": 0,
+      "overdue": 0,
+      "progress": 0
+     }
+    },
+    {
+     "id": 5,
+     "first_name": "الهام",
+     "last_name": "صادقیان",
+     "email": "elham@taskora.dev",
+     "joinedAt": "2026-12-21T06:46:00.000Z",
+     "stats": {
+      "total": 1,
+      "todo": 0,
+      "in_progress": 1,
+      "done": 0,
+      "overdue": 0,
+      "progress": 0
+     }
+    }
+   ]
+  }
+ },
+ "POST /project/:projectId/members": {
+  "example": "POST /api/project/6/members",
+  "body": {
+   "user_id": 8
+  },
+  "status": 201,
+  "response": {
+   "message": "عضو اضافه شد",
+   "members": [
+    {
+     "id": 2,
+     "first_name": "آرش",
+     "last_name": "کاویانی",
+     "email": "arash@taskora.dev",
+     "joinedAt": "2026-12-21T06:46:00.000Z",
+     "stats": {
+      "total": 2,
+      "todo": 1,
+      "in_progress": 1,
+      "done": 0,
+      "overdue": 0,
+      "progress": 0
+     }
+    },
+    {
+     "id": 5,
+     "first_name": "الهام",
+     "last_name": "صادقیان",
+     "email": "elham@taskora.dev",
+     "joinedAt": "2026-12-21T06:46:00.000Z",
+     "stats": {
+      "total": 1,
+      "todo": 0,
+      "in_progress": 1,
+      "done": 0,
+      "overdue": 0,
+      "progress": 0
+     }
+    }
+   ]
+  }
+ },
+ "DELETE /project/:projectId/members/:userId": {
+  "example": "DELETE /api/project/6/members/5",
+  "body": null,
+  "status": 200,
+  "response": {
+   "message": "عضو از پروژه حذف شد",
+   "result": 1
+  }
+ },
+ "GET /task": {
+  "example": "GET /api/task?status=in_progress&priority=high&tag_ids=1&sort=due_date&order=asc&limit=2",
+  "body": null,
+  "status": 200,
+  "response": {
+   "tasks": [
+    {
+     "id": 3,
+     "title": "اتصال درگاه پرداخت آزمایشی",
+     "description": "اتصال درگاه پرداخت آزمایشی در پروژه‌ی «بازطراحی فروشگاه آنلاین». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.",
+     "status": "in_progress",
+     "priority": "high",
+     "due_date": "2026-12-27",
+     "project_id": 1,
+     "assignee_id": 4,
+     "createdAt": "2026-11-17T06:24:00.000Z",
+     "updatedAt": "2026-11-17T06:24:00.000Z",
+     "deletedAt": null,
+     "is_overdue": true,
+     "project": {
+      "id": 1,
+      "title": "بازطراحی فروشگاه آنلاین"
+     },
+     "assignee": {
+      "id": 4,
+      "first_name": "پویا",
+      "last_name": "رستگار",
+      "email": "pouya@taskora.dev"
+     },
+     "tags": [
+      {
+       "id": 1,
+       "name": "بک‌اند",
+       "color": "#1D4ED8"
+      }
+     ],
+     "comments_count": 1
+    },
+    {
+     "id": 11,
+     "title": "جلوگیری از رزرو هم‌زمان یک نوبت",
+     "description": "جلوگیری از رزرو هم‌زمان یک نوبت در پروژه‌ی «اپلیکیشن رزرو کلینیک». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.",
+     "status": "in_progress",
+     "priority": "high",
+     "due_date": "2026-12-30",
+     "project_id": 2,
+     "assignee_id": 2,
+     "createdAt": "2026-11-25T06:08:00.000Z",
+     "updatedAt": "2026-11-25T06:08:00.000Z",
+     "deletedAt": null,
+     "is_overdue": false,
+     "project": {
+      "id": 2,
+      "title": "اپلیکیشن رزرو کلینیک"
+     },
+     "assignee": {
+      "id": 2,
+      "first_name": "آرش",
+      "last_name": "کاویانی",
+      "email": "arash@taskora.dev"
+     },
+     "tags": [
+      {
+       "id": 1,
+       "name": "بک‌اند",
+       "color": "#1D4ED8"
+      }
+     ],
+     "comments_count": 1
+    }
+   ],
+   "pagination": {
+    "page": 1,
+    "limit": 2,
+    "total": 3,
+    "total_pages": 2
+   }
+  }
+ },
+ "GET /task/project/:projectId": {
+  "example": "GET /api/task/project/6",
+  "body": null,
+  "status": 200,
+  "response": {
+   "message": "تسک‌ها با موفقیت دریافت شدند",
+   "tasks": [
+    {
+     "id": 34,
+     "title": "تعریف قوانین امتیازدهی",
+     "description": "تعریف قوانین امتیازدهی در پروژه‌ی «باشگاه مشتریان». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.",
+     "status": "done",
+     "priority": "medium",
+     "due_date": "2026-12-28",
+     "project_id": 6,
+     "assignee_id": 6,
+     "createdAt": "2026-12-22T06:29:00.000Z",
+     "updatedAt": "2026-12-28T11:47:00.000Z",
+     "deletedAt": null,
+     "is_overdue": false,
+     "project": {
+      "id": 6,
+      "title": "باشگاه مشتریان"
+     },
+     "assignee": {
+      "id": 6,
+      "first_name": "سینا",
+      "last_name": "فرهمند",
+      "email": "sina@taskora.dev"
+     },
+     "tags": [
+      {
+       "id": 5,
+       "name": "مستندات",
+       "color": "#57534E"
+      }
+     ],
+     "comments_count": 2
+    },
+    {
+     "id": 35,
+     "title": "جدول تراکنش‌های امتیاز",
+     "description": "جدول تراکنش‌های امتیاز در پروژه‌ی «باشگاه مشتریان». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.",
+     "status": "in_progress",
+     "priority": "high",
+     "due_date": "2027-01-01",
+     "project_id": 6,
+     "assignee_id": 2,
+     "createdAt": "2026-12-24T05:55:00.000Z",
+     "updatedAt": "2026-12-24T05:55:00.000Z",
+     "deletedAt": null,
+     "is_overdue": false,
+     "project": {
+      "id": 6,
+      "title": "باشگاه مشتریان"
+     },
+     "assignee": {
+      "id": 2,
+      "first_name": "آرش",
+      "last_name": "کاویانی",
+      "email": "arash@taskora.dev"
+     },
+     "tags": [
+      {
+       "id": 7,
+       "name": "دیتابیس",
+       "color": "#4D7C0F"
+      }
+     ],
+     "comments_count": 1
+    }
+   ]
+  }
+ },
+ "POST /task": {
+  "example": "POST /api/task",
+  "body": {
+   "title": "تست بار صفحه‌ی امتیاز",
+   "project_id": 6,
+   "priority": "high",
+   "due_date": "2027-02-10",
+   "assignee_id": 2
+  },
+  "status": 201,
+  "response": {
+   "message": "تسک شما با موفقیت ساخته شد",
+   "task": {
+    "title": "تست بار صفحه‌ی امتیاز",
+    "description": null,
+    "status": "todo",
+    "priority": "high",
+    "due_date": "2027-02-10",
+    "project_id": 6,
+    "assignee_id": 2,
+    "id": 39,
+    "createdAt": "2026-12-29T18:21:47.098Z",
+    "updatedAt": "2026-12-29T18:21:47.098Z",
+    "deletedAt": null,
+    "is_overdue": false,
+    "project": {
+     "id": 6,
+     "title": "باشگاه مشتریان"
+    },
+    "assignee": {
+     "id": 2,
+     "first_name": "آرش",
+     "last_name": "کاویانی",
+     "email": "arash@taskora.dev"
+    },
+    "tags": [],
+    "comments_count": 0
+   }
+  }
+ },
+ "GET /task/:id": {
+  "example": "GET /api/task/11",
+  "body": null,
+  "status": 200,
+  "response": {
+   "task": {
+    "id": 11,
+    "title": "جلوگیری از رزرو هم‌زمان یک نوبت",
+    "description": "جلوگیری از رزرو هم‌زمان یک نوبت در پروژه‌ی «اپلیکیشن رزرو کلینیک». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.",
+    "status": "in_progress",
+    "priority": "high",
+    "due_date": "2026-12-30",
+    "project_id": 2,
+    "assignee_id": 2,
+    "createdAt": "2026-11-25T06:08:00.000Z",
+    "updatedAt": "2026-11-25T06:08:00.000Z",
+    "deletedAt": null,
+    "is_overdue": false,
+    "project": {
+     "id": 2,
+     "title": "اپلیکیشن رزرو کلینیک",
+     "description": "رزرو آنلاین نوبت، یادآوری پیامکی و پنل مدیریت برای پزشکان.",
+     "user_id": 3,
+     "owner": {
+      "id": 3,
+      "first_name": "مهسا",
+      "last_name": "توکلی",
+      "email": "mahsa@taskora.dev"
+     }
+    },
+    "assignee": {
+     "id": 2,
+     "first_name": "آرش",
+     "last_name": "کاویانی",
+     "email": "arash@taskora.dev"
+    },
+    "tags": [
+     {
+      "id": 1,
+      "name": "بک‌اند",
+      "color": "#1D4ED8"
+     }
+    ],
+    "comments_count": 1,
+    "comments": [
+     {
+      "id": 18,
+      "content": "این مورد به تصمیم تیم محصول وابسته است؛ تا فردا جوابش را می‌گیرم.",
+      "task_id": 11,
+      "createdAt": "2026-11-27T08:34:00.000Z",
+      "updatedAt": "2026-11-27T08:34:00.000Z",
+      "deletedAt": null,
+      "user_id": 8,
+      "author": {
+       "id": 8,
+       "first_name": "کیان",
+       "last_name": "مرادی",
+       "email": "kian@taskora.dev"
+      }
+     }
+    ],
+    "recent_activities": [
+     {
+      "id": 41,
+      "action": "comment.created",
+      "meta": {},
+      "createdAt": "2026-11-27T08:34:00.000Z",
+      "user": {
+       "id": 8,
+       "first_name": "کیان",
+       "last_name": "مرادی",
+       "email": "kian@taskora.dev"
+      },
+      "project": {
+       "id": 2,
+       "title": "اپلیکیشن رزرو کلینیک"
+      },
+      "task": {
+       "id": 11,
+       "title": "جلوگیری از رزرو هم‌زمان یک نوبت"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "PATCH /task/:id": {
+  "example": "PATCH /api/task/11",
+  "body": {
+   "priority": "medium",
+   "due_date": "2027-01-20"
+  },
+  "status": 200,
+  "response": {
+   "message": "تسک با موفقیت ویرایش شد",
+   "task": {
+    "id": 11,
+    "title": "جلوگیری از رزرو هم‌زمان یک نوبت",
+    "description": "جلوگیری از رزرو هم‌زمان یک نوبت در پروژه‌ی «اپلیکیشن رزرو کلینیک». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.",
+    "status": "in_progress",
+    "priority": "medium",
+    "due_date": "2027-01-20",
+    "project_id": 2,
+    "assignee_id": 2,
+    "createdAt": "2026-11-25T06:08:00.000Z",
+    "updatedAt": "2026-12-29T18:21:47.364Z",
+    "deletedAt": null,
+    "is_overdue": false,
+    "project": {
+     "id": 2,
+     "title": "اپلیکیشن رزرو کلینیک"
+    },
+    "assignee": {
+     "id": 2,
+     "first_name": "آرش",
+     "last_name": "کاویانی",
+     "email": "arash@taskora.dev"
+    },
+    "tags": [
+     {
+      "id": 1,
+      "name": "بک‌اند",
+      "color": "#1D4ED8"
+     }
+    ],
+    "comments_count": 1
+   }
+  }
+ },
+ "DELETE /task/:id": {
+  "example": "DELETE /api/task/11",
+  "body": null,
+  "status": 200,
+  "response": {
+   "message": "تسک با موفقیت حذف شد",
+   "result": 1
+  }
+ },
+ "PATCH /task/:id/status": {
+  "example": "PATCH /api/task/11/status",
+  "body": {
+   "status": "done"
+  },
+  "status": 200,
+  "response": {
+   "message": "وضعیت تسک تغییر کرد",
+   "task": {
+    "id": 11,
+    "title": "جلوگیری از رزرو هم‌زمان یک نوبت",
+    "description": "جلوگیری از رزرو هم‌زمان یک نوبت در پروژه‌ی «اپلیکیشن رزرو کلینیک». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.",
+    "status": "done",
+    "priority": "high",
+    "due_date": "2026-12-30",
+    "project_id": 2,
+    "assignee_id": 2,
+    "createdAt": "2026-11-25T06:08:00.000Z",
+    "updatedAt": "2026-12-29T18:21:47.620Z",
+    "deletedAt": null,
+    "is_overdue": false,
+    "project": {
+     "id": 2,
+     "title": "اپلیکیشن رزرو کلینیک"
+    },
+    "assignee": {
+     "id": 2,
+     "first_name": "آرش",
+     "last_name": "کاویانی",
+     "email": "arash@taskora.dev"
+    },
+    "tags": [
+     {
+      "id": 1,
+      "name": "بک‌اند",
+      "color": "#1D4ED8"
+     }
+    ],
+    "comments_count": 1
+   }
+  }
+ },
+ "PATCH /task/:id/assign": {
+  "example": "PATCH /api/task/11/assign",
+  "body": {
+   "assignee_id": 8
+  },
+  "status": 200,
+  "response": {
+   "message": "مسئول تسک تغییر کرد",
+   "task": {
+    "id": 11,
+    "title": "جلوگیری از رزرو هم‌زمان یک نوبت",
+    "description": "جلوگیری از رزرو هم‌زمان یک نوبت در پروژه‌ی «اپلیکیشن رزرو کلینیک». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.",
+    "status": "in_progress",
+    "priority": "high",
+    "due_date": "2026-12-30",
+    "project_id": 2,
+    "assignee_id": 8,
+    "createdAt": "2026-11-25T06:08:00.000Z",
+    "updatedAt": "2026-12-29T18:21:47.748Z",
+    "deletedAt": null,
+    "is_overdue": false,
+    "project": {
+     "id": 2,
+     "title": "اپلیکیشن رزرو کلینیک"
+    },
+    "assignee": {
+     "id": 8,
+     "first_name": "کیان",
+     "last_name": "مرادی",
+     "email": "kian@taskora.dev"
+    },
+    "tags": [
+     {
+      "id": 1,
+      "name": "بک‌اند",
+      "color": "#1D4ED8"
+     }
+    ],
+    "comments_count": 1
+   }
+  }
+ },
+ "POST /task/:id/tags": {
+  "example": "POST /api/task/11/tags",
+  "body": {
+   "tag_id": 8
+  },
+  "status": 201,
+  "response": {
+   "message": "تگ اضافه شد",
+   "tags": [
+    {
+     "id": 1,
+     "name": "بک‌اند",
+     "color": "#1D4ED8"
+    },
+    {
+     "id": 7,
+     "name": "دیتابیس",
+     "color": "#4D7C0F"
+    }
+   ]
+  }
+ },
+ "DELETE /task/:id/tags/:tagId": {
+  "example": "DELETE /api/task/11/tags/1",
+  "body": null,
+  "status": 200,
+  "response": {
+   "message": "تگ حذف شد",
+   "tags": [
+    {
+     "id": 7,
+     "name": "دیتابیس",
+     "color": "#4D7C0F"
+    }
+   ]
+  }
+ },
+ "GET /task/:id/comments": {
+  "example": "GET /api/task/11/comments",
+  "body": null,
+  "status": 200,
+  "response": {
+   "comments": [
+    {
+     "id": 18,
+     "content": "این مورد به تصمیم تیم محصول وابسته است؛ تا فردا جوابش را می‌گیرم.",
+     "task_id": 11,
+     "createdAt": "2026-11-27T08:34:00.000Z",
+     "updatedAt": "2026-11-27T08:34:00.000Z",
+     "deletedAt": null,
+     "user_id": 8,
+     "author": {
+      "id": 8,
+      "first_name": "کیان",
+      "last_name": "مرادی",
+      "email": "kian@taskora.dev"
+     }
+    }
+   ]
+  }
+ },
+ "POST /task/:id/comments": {
+  "example": "POST /api/task/11/comments",
+  "body": {
+   "content": "تست شد و آماده‌ی انتشار است."
+  },
+  "status": 201,
+  "response": {
+   "message": "کامنت ثبت شد",
+   "comment": {
+    "content": "تست شد و آماده‌ی انتشار است.",
+    "task_id": 11,
+    "id": 60,
+    "createdAt": "2026-12-29T18:21:48.273Z",
+    "updatedAt": "2026-12-29T18:21:48.273Z",
+    "deletedAt": null,
+    "user_id": 1,
+    "author": {
+     "id": 1,
+     "first_name": "نیلوفر",
+     "last_name": "شریفی",
+     "email": "admin@taskora.dev"
+    }
+   }
+  }
+ },
+ "PATCH /comment/:id": {
+  "example": "PATCH /api/comment/1",
+  "body": {
+   "content": "متن ویرایش‌شده"
+  },
+  "status": 200,
+  "response": {
+   "message": "کامنت ویرایش شد",
+   "comment": {
+    "id": 1,
+    "content": "متن ویرایش‌شده",
+    "task_id": 1,
+    "createdAt": "2026-11-15T08:58:00.000Z",
+    "updatedAt": "2026-12-29T18:21:48.400Z",
+    "deletedAt": null,
+    "user_id": 3,
+    "author": {
+     "id": 3,
+     "first_name": "مهسا",
+     "last_name": "توکلی",
+     "email": "mahsa@taskora.dev"
+    }
+   }
+  }
+ },
+ "DELETE /comment/:id": {
+  "example": "DELETE /api/comment/1",
+  "body": null,
+  "status": 200,
+  "response": {
+   "message": "کامنت حذف شد",
+   "result": 1
+  }
+ },
+ "GET /tag": {
+  "example": "GET /api/tag",
+  "body": null,
+  "status": 200,
+  "response": {
+   "tags": [
+    {
+     "id": 1,
+     "name": "بک‌اند",
+     "color": "#1D4ED8",
+     "createdAt": "2026-11-04T07:05:00.000Z",
+     "updatedAt": "2026-11-04T07:05:00.000Z",
+     "tasks_count": 11
+    },
+    {
+     "id": 2,
+     "name": "فرانت‌اند",
+     "color": "#0F766E",
+     "createdAt": "2026-11-04T07:05:00.000Z",
+     "updatedAt": "2026-11-04T07:05:00.000Z",
+     "tasks_count": 12
+    }
+   ]
+  }
+ },
+ "POST /tag": {
+  "example": "POST /api/tag",
+  "body": {
+   "name": "فوری",
+   "color": "#BE123C"
+  },
+  "status": 201,
+  "response": {
+   "message": "تگ ساخته شد",
+   "tag": {
+    "name": "فوری",
+    "color": "#BE123C",
+    "id": 9,
+    "createdAt": "2026-12-29T18:21:48.796Z",
+    "updatedAt": "2026-12-29T18:21:48.796Z",
+    "tasks_count": 0
+   }
+  }
+ },
+ "PATCH /tag/:id": {
+  "example": "PATCH /api/tag/3",
+  "body": {
+   "color": "#DC2626"
+  },
+  "status": 200,
+  "response": {
+   "message": "تگ ویرایش شد",
+   "tag": {
+    "id": 3,
+    "name": "باگ",
+    "color": "#DC2626",
+    "createdAt": "2026-11-04T07:05:00.000Z",
+    "updatedAt": "2026-12-29T18:21:48.922Z",
+    "tasks_count": 3
+   }
+  }
+ },
+ "DELETE /tag/:id": {
+  "example": "DELETE /api/tag/3",
+  "body": null,
+  "status": 200,
+  "response": {
+   "message": "تگ حذف شد",
+   "result": 1
+  }
+ },
+ "GET /user": {
+  "example": "GET /api/user?search=taskora&limit=2",
+  "body": null,
+  "status": 200,
+  "response": {
+   "users": [
+    {
+     "id": 1,
+     "first_name": "نیلوفر",
+     "last_name": "شریفی",
+     "email": "admin@taskora.dev",
+     "role": "admin",
+     "createdAt": "2026-10-30T06:30:00.000Z",
+     "updatedAt": "2026-10-30T06:30:00.000Z",
+     "projects_count": 2,
+     "stats": {
+      "total": 0,
+      "todo": 0,
+      "in_progress": 0,
+      "done": 0,
+      "overdue": 0,
+      "progress": 0
+     }
+    },
+    {
+     "id": 2,
+     "first_name": "آرش",
+     "last_name": "کاویانی",
+     "email": "arash@taskora.dev",
+     "role": "member",
+     "createdAt": "2026-10-31T07:13:00.000Z",
+     "updatedAt": "2026-10-31T07:13:00.000Z",
+     "projects_count": 4,
+     "stats": {
+      "total": 5,
+      "todo": 1,
+      "in_progress": 3,
+      "done": 1,
+      "overdue": 1,
+      "progress": 20
+     }
+    }
+   ],
+   "pagination": {
+    "page": 1,
+    "limit": 2,
+    "total": 8,
+    "total_pages": 4
+   }
+  }
+ },
+ "GET /user/:id": {
+  "example": "GET /api/user/8",
+  "body": null,
+  "status": 200,
+  "response": {
+   "user": {
+    "id": 8,
+    "first_name": "کیان",
+    "last_name": "مرادی",
+    "email": "kian@taskora.dev",
+    "role": "member",
+    "createdAt": "2026-11-06T06:31:00.000Z",
+    "updatedAt": "2026-11-06T06:31:00.000Z",
+    "projects_count": 2,
+    "stats": {
+     "total": 5,
+     "todo": 2,
+     "in_progress": 2,
+     "done": 1,
+     "overdue": 2,
+     "progress": 20
+    },
+    "projects": [
+     {
+      "id": 2,
+      "title": "اپلیکیشن رزرو کلینیک",
+      "description": "رزرو آنلاین نوبت، یادآوری پیامکی و پنل مدیریت برای پزشکان.",
+      "user_id": 3,
+      "createdAt": "2026-11-19T06:50:00.000Z",
+      "updatedAt": "2026-11-19T06:50:00.000Z",
+      "deletedAt": null,
+      "owner": {
+       "id": 3,
+       "first_name": "مهسا",
+       "last_name": "توکلی",
+       "email": "mahsa@taskora.dev"
+      },
+      "members_count": 3,
+      "stats": {
+       "total": 7,
+       "todo": 3,
+       "in_progress": 2,
+       "done": 2,
+       "overdue": 1,
+       "progress": 29
+      }
+     }
+    ],
+    "tasks": [
+     {
+      "id": 12,
+      "title": "ارسال پیامک یادآوری",
+      "description": "ارسال پیامک یادآوری در پروژه‌ی «اپلیکیشن رزرو کلینیک». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.",
+      "status": "in_progress",
+      "priority": "medium",
+      "due_date": "2026-12-25",
+      "project_id": 2,
+      "assignee_id": 8,
+      "createdAt": "2026-11-27T05:34:00.000Z",
+      "updatedAt": "2026-11-27T05:34:00.000Z",
+      "deletedAt": null,
+      "is_overdue": true,
+      "project": {
+       "id": 2,
+       "title": "اپلیکیشن رزرو کلینیک"
+      },
+      "assignee": {
+       "id": 8,
+       "first_name": "کیان",
+       "last_name": "مرادی",
+       "email": "kian@taskora.dev"
+      },
+      "tags": [
+       {
+        "id": 1,
+        "name": "بک‌اند",
+        "color": "#1D4ED8"
+       }
+      ],
+      "comments_count": 0
+     }
+    ]
+   }
+  }
+ },
+ "POST /user": {
+  "example": "POST /api/user",
+  "body": {
+   "first_name": "بهار",
+   "last_name": "اکبری",
+   "email": "bahar@example.com",
+   "password": "Bahar@12345",
+   "role": "member"
+  },
+  "status": 201,
+  "response": {
+   "message": "کاربر ساخته شد",
+   "user": {
+    "first_name": "بهار",
+    "last_name": "اکبری",
+    "email": "bahar@example.com",
+    "role": "member",
+    "id": 9,
+    "createdAt": "2026-12-29T18:21:49.498Z",
+    "updatedAt": "2026-12-29T18:21:49.498Z",
+    "projects_count": 0,
+    "stats": {
+     "total": 0,
+     "todo": 0,
+     "in_progress": 0,
+     "done": 0,
+     "overdue": 0,
+     "progress": 0
+    }
+   }
+  }
+ },
+ "PATCH /user/:id": {
+  "example": "PATCH /api/user/8",
+  "body": {
+   "role": "admin"
+  },
+  "status": 200,
+  "response": {
+   "message": "کاربر ویرایش شد",
+   "user": {
+    "id": 8,
+    "first_name": "کیان",
+    "last_name": "مرادی",
+    "email": "kian@taskora.dev",
+    "role": "admin",
+    "createdAt": "2026-11-06T06:31:00.000Z",
+    "updatedAt": "2026-12-29T18:21:49.630Z",
+    "projects_count": 2,
+    "stats": {
+     "total": 5,
+     "todo": 2,
+     "in_progress": 2,
+     "done": 1,
+     "overdue": 2,
+     "progress": 20
+    }
+   }
+  }
+ },
+ "DELETE /user/:id": {
+  "example": "DELETE /api/user/8",
+  "body": null,
+  "status": 200,
+  "response": {
+   "message": "کاربر حذف شد",
+   "result": 1
+  }
+ },
+ "POST /mock/reset": {
+  "example": "POST /api/mock/reset",
+  "body": null,
+  "status": 200,
+  "response": {
+   "message": "داده‌ها به حالت اول برگشتند"
+  }
+ }
+}
