@@ -92,7 +92,6 @@ const model = (table) => {
 
 export const User = model("users");
 export const Project = model("projects");
-export const ProjectMember = model("project_members");
 export const Task = model("tasks");
 export const Tag = model("tags");
 export const TaskTag = model("task_tags");

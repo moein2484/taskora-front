@@ -3,14 +3,14 @@ import { hashPassword } from "./password.js";
 const DAY = 86_400_000;
 
 const USERS = [
-  ["نیلوفر", "شریفی", "admin@taskora.dev", "admin"],
-  ["آرش", "کاویانی", "arash@taskora.dev", "member"],
-  ["مهسا", "توکلی", "mahsa@taskora.dev", "member"],
-  ["پویا", "رستگار", "pouya@taskora.dev", "member"],
-  ["الهام", "صادقیان", "elham@taskora.dev", "member"],
-  ["سینا", "فرهمند", "sina@taskora.dev", "member"],
-  ["ترانه", "بهرامی", "taraneh@taskora.dev", "member"],
-  ["کیان", "مرادی", "kian@taskora.dev", "member"],
+  ["نیلوفر", "شریفی", "niloufar@taskora.dev"],
+  ["آرش", "کاویانی", "arash@taskora.dev"],
+  ["مهسا", "توکلی", "mahsa@taskora.dev"],
+  ["پویا", "رستگار", "pouya@taskora.dev"],
+  ["الهام", "صادقیان", "elham@taskora.dev"],
+  ["سینا", "فرهمند", "sina@taskora.dev"],
+  ["ترانه", "بهرامی", "taraneh@taskora.dev"],
+  ["کیان", "مرادی", "kian@taskora.dev"],
 ];
 
 const TAGS = [
@@ -18,10 +18,11 @@ const TAGS = [
   ["مستندات", "#57534E"], ["امنیت", "#C2410C"], ["دیتابیس", "#4D7C0F"], ["کارایی", "#A16207"],
 ];
 
+// people: who comments besides the owner
 // s: status (t/i/d) · p: priority (l/m/h) · a: assignee · due: days from today · g: tag ids
 const PROJECTS = [
   {
-    title: "بازطراحی فروشگاه آنلاین", owner: 2, members: [3, 4, 5, 7], age: 48,
+    title: "بازطراحی فروشگاه آنلاین", owner: 2, people: [3, 4, 5, 7], age: 48,
     description: "نسخه‌ی تازه‌ی فروشگاه با تمرکز بر سرعت صفحه‌ی محصول و ساده‌تر شدن مسیر خرید.",
     tasks: [
       ["طراحی صفحه‌ی جزئیات محصول", "d", "h", 5, -20, [4]],
@@ -35,7 +36,7 @@ const PROJECTS = [
     ],
   },
   {
-    title: "اپلیکیشن رزرو کلینیک", owner: 3, members: [2, 6, 8], age: 40,
+    title: "اپلیکیشن رزرو کلینیک", owner: 3, people: [2, 6, 8], age: 40,
     description: "رزرو آنلاین نوبت، یادآوری پیامکی و پنل مدیریت برای پزشکان.",
     tasks: [
       ["مدل داده‌ی نوبت و پزشک", "d", "h", 2, -25, [7, 1]],
@@ -48,7 +49,7 @@ const PROJECTS = [
     ],
   },
   {
-    title: "سامانه‌ی گزارش فروش", owner: 1, members: [2, 4, 5], age: 34,
+    title: "سامانه‌ی گزارش فروش", owner: 1, people: [2, 4, 5], age: 34,
     description: "گزارش روزانه و ماهانه‌ی فروش شعب با خروجی اکسل.",
     tasks: [
       ["جمع‌آوری داده‌ی فروش شعب", "d", "h", 4, -15, [1, 7]],
@@ -60,7 +61,7 @@ const PROJECTS = [
     ],
   },
   {
-    title: "وب‌سایت معرفی شرکت", owner: 5, members: [3, 7], age: 28,
+    title: "وب‌سایت معرفی شرکت", owner: 5, people: [3, 7], age: 28,
     description: "سایت چندزبانه با بخش فرصت‌های شغلی و وبلاگ.",
     tasks: [
       ["نوشتن متن صفحه‌ی اصلی", "d", "m", 7, -14, [5]],
@@ -72,7 +73,7 @@ const PROJECTS = [
     ],
   },
   {
-    title: "زیرساخت و امنیت", owner: 1, members: [4, 6, 8], age: 22,
+    title: "زیرساخت و امنیت", owner: 1, people: [4, 6, 8], age: 22,
     description: "پشتیبان‌گیری، مانیتورینگ و سخت‌سازی سرویس‌های مشترک.",
     tasks: [
       ["پشتیبان‌گیری روزانه از دیتابیس", "d", "h", 8, -10, [7, 6]],
@@ -84,7 +85,7 @@ const PROJECTS = [
     ],
   },
   {
-    title: "باشگاه مشتریان", owner: 6, members: [2, 5], age: 9,
+    title: "باشگاه مشتریان", owner: 6, people: [2, 5], age: 9,
     description: "امتیازدهی خرید، سطح‌بندی مشتری و کد تخفیف اختصاصی.",
     tasks: [
       ["تعریف قوانین امتیازدهی", "d", "m", 6, -1, [5]],
@@ -122,13 +123,13 @@ export const createSeed = (now = new Date()) => {
   };
   const stamp = (iso) => ({ createdAt: iso, updatedAt: iso });
   const db = {
-    users: [], projects: [], project_members: [], tasks: [], tags: [], task_tags: [],
+    users: [], projects: [], tasks: [], tags: [], task_tags: [],
     comments: [], activities: [], sessions: [],
   };
   const password = hashPassword("Taskora@123", "taskora-seed");
 
-  USERS.forEach(([first_name, last_name, email, role], i) =>
-    db.users.push({ id: i + 1, first_name, last_name, email, password, role, ...stamp(at(60 - i)), deletedAt: null })
+  USERS.forEach(([first_name, last_name, email], i) =>
+    db.users.push({ id: i + 1, first_name, last_name, email, password, ...stamp(at(60 - i)), deletedAt: null })
   );
   TAGS.forEach(([name, color], i) =>
     db.tags.push({ id: i + 1, name, color, ...stamp(at(55)), deletedAt: null })
@@ -144,16 +145,13 @@ export const createSeed = (now = new Date()) => {
       user_id: project.owner, ...stamp(at(project.age)), deletedAt: null,
     });
     log(at(project.age), project.owner, project_id, null, "project.created");
-    project.members.forEach((user_id) =>
-      db.project_members.push({ project_id, user_id, createdAt: at(project.age - 1) })
-    );
 
     project.tasks.forEach(([title, s, pr, assignee_id, due, tags], t) => {
       const id = db.tasks.length + 1;
       const created = Math.max(project.age - 2 - t * 2, 3);
       const due_date = localDate(new Date(now.getTime() + due * DAY));
       const task = {
-        id, title, description: `${title} در پروژه‌ی «${project.title}». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.`,
+        id, title, description: `${title} در پروژه‌ی «${project.title}». معیار پذیرش: در محیط آزمایشی بررسی و توسط سازنده‌ی پروژه تأیید شود.`,
         status: STATUS[s], priority: PRIORITY[pr], due_date, project_id, assignee_id,
         ...stamp(at(created, 9)), deletedAt: null,
       };
@@ -171,7 +169,7 @@ export const createSeed = (now = new Date()) => {
         log(doneAt, actor, project_id, id, "task.status_changed", { from: "in_progress", to: "done" });
       }
 
-      const people = [project.owner, ...project.members];
+      const people = [project.owner, ...project.people];
       for (let c = 0; c < (id * 7) % 4; c += 1) {
         const iso = at(Math.max(created - 2 - c, 0), 12 + c);
         const user_id = people[(id + c) % people.length];

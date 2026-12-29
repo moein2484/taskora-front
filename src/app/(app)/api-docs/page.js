@@ -14,18 +14,15 @@ const BACKEND = {
 const Code = ({ title, children }) => (
   <div>
     <h4 className="mb-1 text-xs text-muted">{title}</h4>
-    <pre dir="ltr" className="max-h-96 overflow-auto rounded-lg bg-plane p-3 text-start text-xs leading-relaxed">{children}</pre>
+    <pre dir="ltr" className="max-h-96 overflow-auto rounded-xl bg-soft p-4 text-start text-xs leading-relaxed">{children}</pre>
   </div>
 );
 
 export default function ApiDocsPage() {
   return (
     <>
-      <PageHeader
-        title="مستندات API"
-        description="قرارداد بین فرانت و بک‌اند. برچسب هر مسیر نشان می‌دهد در بک‌اند Express چه وضعی دارد. نمونه‌ها خروجی واقعی Mock API هستند."
-      />
-      <div className="grid gap-4">
+      <PageHeader title="مستندات API" />
+      <div className="grid gap-5">
         {groups.map((group) => (
           <Panel key={group.name} title={group.title}>
             <div className="divide-y divide-line">
@@ -34,8 +31,8 @@ export default function ApiDocsPage() {
                 const [label, color] = BACKEND[route.backend];
                 return (
                   <details key={`${route.method} ${route.path}`} className="py-1">
-                    <summary className="flex min-h-11 flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                      <span dir="ltr" className="flex gap-3 font-mono text-[13px] sm:w-96"><b className="w-14">{route.method}</b><span className="break-all">/api{route.path}</span></span>
+                    <summary className="flex min-h-12 flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                      <span dir="ltr" className="flex gap-3 font-mono text-[13px] sm:w-96"><b className="w-14 text-accent">{route.method}</b><span className="break-all">/api{route.path}</span></span>
                       <span className="min-w-0 flex-1 text-muted">{route.summary}</span>
                       <span className="flex items-center gap-1.5 text-xs whitespace-nowrap"><span className={`size-2.5 rounded-full ${color}`} />{label}</span>
                     </summary>

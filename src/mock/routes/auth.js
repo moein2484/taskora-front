@@ -45,7 +45,7 @@ export default [
     sample: { body: { first_name: "لیلا", last_name: "نادری", email: "leila@example.com", password: "Leila@12345" } },
     handler: ({ body }) => {
       assertEmailFree(body.email);
-      const user = User.create({ ...body, password: hashPassword(body.password), role: "member" });
+      const user = User.create({ ...body, password: hashPassword(body.password) });
       const { tokens, cookies } = startSession(user.id);
       return { status: 201, cookies, body: { message: "با موفقیت ثبت نام کردید", user: publicUser(user), ...tokens } };
     },
@@ -55,7 +55,7 @@ export default [
     note: "بک‌اند فعلی user را برنمی‌گرداند و برای رمز اشتباه 402 می‌دهد؛ کد درست 401 است.",
     bodySchema: loginSchema,
     errors: [[400, "ورودی نامعتبر"], [401, "ایمیل یا رمز اشتباه"]],
-    sample: { body: { email: "admin@taskora.dev", password: "Taskora@123" } },
+    sample: { body: { email: "niloufar@taskora.dev", password: "Taskora@123" } },
     handler: ({ body }) => {
       const user = User.findOne({ where: { email: body.email } });
       // One message for both cases, so the response does not reveal which emails exist
@@ -97,7 +97,7 @@ export default [
   },
   {
     method: "GET", path: "/auth/me", summary: "کاربر واردشده همراه با آمار تسک‌هایش", backend: "partial",
-    note: "بک‌اند فعلی role و stats را برنمی‌گرداند.",
+    note: "بک‌اند فعلی stats را برنمی‌گرداند.",
     errors: [[401, "وارد نشده"]],
     handler: ({ user }) => ({ status: 200, body: meResponse(user) }),
   },

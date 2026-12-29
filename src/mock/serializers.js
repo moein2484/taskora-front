@@ -1,4 +1,4 @@
-import { Activity, Comment, Project, ProjectMember, Tag, Task, TaskTag, User } from "./db.js";
+import { Activity, Comment, Project, Tag, Task, TaskTag, User } from "./db.js";
 
 export const today = (date = new Date()) =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -11,7 +11,7 @@ export const isOverdue = (task) => Boolean(task.due_date) && task.status !== "do
 // Deleted users are still shown as authors of what they wrote
 export const userBrief = (id) =>
   pick(User.findByPk(id, { paranoid: false }), ["id", "first_name", "last_name", "email"]);
-export const publicUser = ({ password, deletedAt, ...user }) => user;
+export const publicUser = (user) => pick(user, ["id", "first_name", "last_name", "email", "createdAt", "updatedAt"]);
 export const publicTag = ({ deletedAt, ...tag }) => tag;
 
 export const taskStats = (tasks) => {
@@ -35,7 +35,7 @@ export const taskTags = (task_id) =>
 export const taskItem = (task) => ({
   ...task,
   is_overdue: isOverdue(task),
-  project: pick(Project.findByPk(task.project_id), ["id", "title"]),
+  project: pick(Project.findByPk(task.project_id), ["id", "title", "user_id"]),
   assignee: task.assignee_id ? userBrief(task.assignee_id) : null,
   tags: taskTags(task.id),
   comments_count: Comment.findAll({ where: { task_id: task.id } }).length,
@@ -56,19 +56,20 @@ export const activityItem = (activity) => ({
 export const recentActivities = (where, limit = 10) =>
   Activity.findAll({ where }).sort(newestFirst).slice(0, limit).map(activityItem);
 
+// People are not added to projects; anyone with a task in it is taking part
 export const projectMembers = (project) => {
   const tasks = Task.findAll({ where: { project_id: project.id } });
-  return ProjectMember.findAll({ where: { project_id: project.id } }).map(({ user_id, createdAt }) => ({
-    ...userBrief(user_id),
-    joinedAt: createdAt,
-    stats: taskStats(tasks.filter((task) => task.assignee_id === user_id)),
+  const ids = new Set(tasks.map((task) => task.assignee_id).filter(Boolean));
+  return [...ids].map((id) => ({
+    ...userBrief(id),
+    stats: taskStats(tasks.filter((task) => task.assignee_id === id)),
   }));
 };
 
 export const projectItem = (project) => ({
   ...project,
   owner: userBrief(project.user_id),
-  members_count: ProjectMember.findAll({ where: { project_id: project.id } }).length,
+  members_count: projectMembers(project).length,
   stats: taskStats(Task.findAll({ where: { project_id: project.id } })),
 });
 

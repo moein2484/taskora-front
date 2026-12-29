@@ -1,34 +1,48 @@
 "use client";
 
 import { useState } from "react";
-import { STATUSES } from "@/lib/constants";
+import { STATUSES, find } from "@/lib/constants";
 import { longDate, num, percent, shortDate } from "@/lib/format";
+import { Dot } from "./ui";
 
-const Tooltip = ({ children }) => (
-  <span role="tooltip" className="pointer-events-none absolute bottom-full start-1/2 z-10 mb-2 translate-x-1/2 rounded-md bg-ink px-2.5 py-1 text-xs whitespace-nowrap text-white">
-    {children}
-  </span>
-);
+const RADIUS = 42;
+const LENGTH = 2 * Math.PI * RADIUS;
+const GAP = 3;
 
-export function StatusBreakdown({ items }) {
+export function StatusDonut({ items }) {
   const total = items.reduce((sum, item) => sum + item.count, 0);
+  const visible = items.filter((item) => item.count > 0);
+  let offset = 0;
   return (
-    <div>
-      <div className="flex h-2 gap-0.5" aria-hidden>
-        {items.filter((item) => item.count > 0).map(({ status, count }) => (
-          <div key={status} className="rounded-full" style={{ flexGrow: count, background: STATUSES.find((s) => s.value === status).color }} />
-        ))}
+    <div className="grid justify-items-center gap-6">
+      <div className="relative size-40">
+        <svg viewBox="0 0 100 100" className="size-full -rotate-90" aria-hidden>
+          <circle cx="50" cy="50" r={RADIUS} fill="none" stroke="var(--color-line)" strokeWidth="11" opacity={total ? 0 : 1} />
+          {visible.map(({ status, count }) => {
+            const size = (count / total) * LENGTH;
+            const gap = visible.length > 1 ? GAP : 0;
+            const arc = (
+              <circle
+                key={status} cx="50" cy="50" r={RADIUS} fill="none" strokeWidth="11" stroke={find(STATUSES, status).color}
+                strokeDasharray={`${Math.max(size - gap, 0.5)} ${LENGTH}`} strokeDashoffset={-offset}
+              />
+            );
+            offset += size;
+            return arc;
+          })}
+        </svg>
+        <div className="absolute inset-0 grid place-content-center text-center">
+          <span className="text-2xl leading-7 font-extrabold">{num(total)}</span>
+          <span className="text-xs text-muted">تسک</span>
+        </div>
       </div>
-      <dl className="mt-4 grid gap-2 text-sm">
+      <dl className="grid w-full grid-cols-3 text-center">
         {items.map(({ status, count }) => {
-          const { label, color } = STATUSES.find((s) => s.value === status);
+          const { label, color } = find(STATUSES, status);
           return (
-            <div key={status} className="flex items-center gap-2">
-              <span className="size-2.5 rounded-full" style={{ background: color }} />
-              <dt>{label}</dt>
-              <dd className="ms-auto tabular-nums">
-                {num(count)} <span className="inline-block w-12 text-end text-muted">{percent(total ? Math.round((count / total) * 100) : 0)}</span>
-              </dd>
+            <div key={status} className="flex min-w-0 flex-col-reverse items-center gap-1" title={percent(total ? Math.round((count / total) * 100) : 0)}>
+              <dt className="flex items-center gap-1.5 text-xs text-muted"><Dot color={color} className="size-2" />{label}</dt>
+              <dd className="text-lg leading-6 font-extrabold tabular-nums">{num(count)}</dd>
             </div>
           );
         })}
@@ -46,11 +60,11 @@ export function CompletedTrend({ points }) {
   return (
     <figure>
       <div className="flex gap-3">
-        <div className="flex h-44 flex-col justify-between text-xs text-muted tabular-nums" aria-hidden>
-          <span className="-mt-2.5">{num(top)}</span><span>{num(top / 2)}</span><span className="-mb-2.5">{num(0)}</span>
+        <div className="flex h-52 w-4 flex-col justify-between text-center text-xs text-muted tabular-nums" aria-hidden>
+          <span className="-mt-2">{num(top)}</span><span>{num(top / 2)}</span><span className="-mb-2">{num(0)}</span>
         </div>
         {/* Time runs right to left, like the rest of the page */}
-        <div className="relative flex h-44 min-w-0 flex-1 items-stretch border-b border-[#c2c2c2]">
+        <div className="relative flex h-52 min-w-0 flex-1 items-stretch border-b border-[#c2c2c2]">
           <div className="absolute inset-x-0 top-0 border-t border-line" />
           <div className="absolute inset-x-0 top-1/2 border-t border-line" />
           {points.map(({ date, count }, i) => (
@@ -62,19 +76,21 @@ export function CompletedTrend({ points }) {
               onMouseLeave={() => setActive(null)}
               onFocus={() => setActive(i)}
               onBlur={() => setActive(null)}
-              className="relative flex min-w-0 flex-1 cursor-default items-end justify-center px-px hover:bg-plane"
+              className="relative flex min-w-0 flex-1 cursor-default items-end justify-center px-px hover:bg-accent-soft/60"
             >
               <span className="relative w-full max-w-6 rounded-t bg-progress" style={{ height: `${(count / top) * 100}%` }}>
-                {active === i && <Tooltip>{shortDate(date)}: {num(count)} تسک</Tooltip>}
+                {active === i && (
+                  <span role="tooltip" className="pointer-events-none absolute start-1/2 bottom-full z-10 mb-2 translate-x-1/2 rounded-lg bg-navy px-3 py-1.5 text-xs whitespace-nowrap text-white">
+                    <b>{num(count)} تسک</b> · {shortDate(date)}
+                  </span>
+                )}
               </span>
             </button>
           ))}
         </div>
       </div>
-      <div className="ms-6 mt-2 flex justify-between text-xs text-muted" aria-hidden>
-        <span>{shortDate(points[0].date)}</span>
-        <span>{shortDate(points[middle].date)}</span>
-        <span>امروز</span>
+      <div className="ms-7 mt-2.5 flex justify-between text-xs text-muted" aria-hidden>
+        <span>{shortDate(points[0].date)}</span><span>{shortDate(points[middle].date)}</span><span>امروز</span>
       </div>
     </figure>
   );
@@ -82,16 +98,11 @@ export function CompletedTrend({ points }) {
 
 // Done / in progress / todo as one bar, scaled to the busiest person
 export function WorkloadBar({ stats, max }) {
-  const parts = [["done", stats.done], ["in_progress", stats.in_progress], ["todo", stats.todo]].filter(([, count]) => count > 0);
+  const parts = ["done", "in_progress", "todo"].filter((status) => stats[status] > 0);
   return (
-    <div className="flex h-2 min-w-32 gap-0.5" aria-hidden>
-      {parts.map(([status, count]) => (
-        <div
-          key={status}
-          className="rounded-full"
-          title={`${STATUSES.find((s) => s.value === status).label}: ${num(count)}`}
-          style={{ width: `${(count / max) * 100}%`, background: STATUSES.find((s) => s.value === status).color }}
-        />
+    <div className="flex h-2 w-full gap-0.5" role="img" aria-label={STATUSES.map(({ value, label }) => `${label}: ${num(stats[value])}`).join("، ")}>
+      {parts.map((status) => (
+        <span key={status} title={`${find(STATUSES, status).label}: ${num(stats[status])}`} className="rounded-full" style={{ width: `${(stats[status] / max) * 100}%`, background: find(STATUSES, status).color }} />
       ))}
     </div>
   );

@@ -25,7 +25,6 @@ const firstName = yup.string().trim().max(50, "نام حداکثر ۵۰ کارا
 const lastName = yup.string().trim().max(50, "نام خانوادگی حداکثر ۵۰ کاراکتر است");
 const email = yup.string().trim().lowercase().email("ایمیل معتبر نیست").max(255, "ایمیل حداکثر ۲۵۵ کاراکتر است");
 const password = yup.string().min(8, "رمز عبور حداقل ۸ کاراکتر است").max(72, "رمز عبور حداکثر ۷۲ کاراکتر است");
-const role = yup.string().oneOf(["admin", "member"], "نقش معتبر نیست");
 const title = yup.string().trim().min(3, "عنوان حداقل ۳ کاراکتر است").max(150, "عنوان حداکثر ۱۵۰ کاراکتر است");
 const description = yup.string().trim().nullable();
 const status = yup.string().oneOf(STATUSES, "وضعیت معتبر نیست");
@@ -61,16 +60,8 @@ export const passwordSchema = yup.object({
   current_password: yup.string().required("رمز فعلی الزامی است"),
   new_password: password.required("رمز جدید الزامی است"),
 });
-export const createUserSchema = yup.object({ ...registerFields, role });
-export const updateUserSchema = updateObject({
-  first_name: firstName.min(1, "نام الزامی است"),
-  last_name: lastName.min(1, "نام خانوادگی الزامی است"),
-  email: email.min(1, "ایمیل الزامی است"),
-  role,
-});
 export const createProjectSchema = yup.object({ title: title.required("عنوان الزامی است"), description });
 export const updateProjectSchema = updateObject({ title, description });
-export const memberSchema = yup.object({ user_id: idField("شناسه‌ی کاربر").required("کاربر را انتخاب کنید") });
 export const createTaskSchema = yup.object({
   title: title.required("عنوان الزامی است"),
   project_id: idField("شناسه‌ی پروژه").required("پروژه را انتخاب کنید"),
@@ -98,7 +89,7 @@ const paging = (sorts, defaultSort, defaultOrder = "desc") => ({
 const queryId = (label) => idField(label).transform(blank);
 
 export const projectQuery = yup.object(paging(["createdAt", "title", "progress"], "createdAt"));
-export const userQuery = yup.object({ ...paging(["createdAt", "first_name", "open_tasks"], "createdAt", "asc"), role: role.transform(blank) });
+export const userQuery = yup.object(paging(["createdAt", "first_name", "open_tasks"], "createdAt", "asc"));
 export const tagQuery = yup.object({ search: yup.string().trim() });
 export const taskQuery = yup.object({
   ...paging(["createdAt", "due_date", "priority", "title", "status"], "createdAt"),

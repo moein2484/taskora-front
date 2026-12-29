@@ -1,39 +1,37 @@
-import { Activity, Project, ProjectMember, Task, User } from "./db.js";
+import { Activity, Project, Task, User } from "./db.js";
 import { AppError, fieldError } from "./errors.js";
 
-export const isAdmin = (user) => user.role === "admin";
-export const isInProject = (project, userId) =>
-  project.user_id === userId ||
-  Boolean(ProjectMember.findOne({ where: { project_id: project.id, user_id: userId } }));
-
-export const accessibleProjects = (user) =>
-  Project.findAll({ where: (project) => isAdmin(user) || isInProject(project, user.id) });
-
-export const requireAdmin = (user) => {
-  if (!isAdmin(user)) throw new AppError("این عملیات فقط برای مدیر سیستم مجاز است", 403);
-};
-
-export const loadProject = (id, user, { manage = false } = {}) => {
+// Everyone is on one team and sees everything. Changing something is limited to
+// whoever it belongs to: a project's owner, a task's assignee, a comment's author.
+export const findProject = (id) => {
   const project = Project.findByPk(id);
   if (!project) throw new AppError("پروژه پیدا نشد", 404);
-  const allowed = isAdmin(user) || project.user_id === user.id || (!manage && isInProject(project, user.id));
-  if (!allowed) {
-    throw new AppError(manage ? "فقط مالک پروژه می‌تواند این کار را انجام دهد" : "شما به این پروژه دسترسی ندارید", 403);
-  }
   return project;
 };
 
-export const loadTask = (id, user) => {
-  const task = Task.findByPk(id);
-  if (!task) throw new AppError("تسک پیدا نشد", 404);
-  return { task, project: loadProject(task.project_id, user) };
+export const findOwnProject = (id, user) => {
+  const project = findProject(id);
+  if (project.user_id !== user.id) throw new AppError("فقط سازنده‌ی پروژه می‌تواند آن را تغییر دهد", 403);
+  return project;
 };
 
-export const checkAssignee = (project, assigneeId) => {
-  if (assigneeId == null) return;
-  if (!User.findByPk(assigneeId) || !isInProject(project, assigneeId)) {
-    throw fieldError("assignee_id", "مسئول تسک باید عضو همین پروژه باشد");
+export const findTask = (id) => {
+  const task = Task.findByPk(id);
+  if (!task) throw new AppError("تسک پیدا نشد", 404);
+  return task;
+};
+
+// A task without an assignee is open to anyone, so somebody can pick it up
+export const findOwnTask = (id, user) => {
+  const task = findTask(id);
+  if (task.assignee_id !== null && task.assignee_id !== user.id) {
+    throw new AppError("این تسک به شخص دیگری سپرده شده است", 403);
   }
+  return task;
+};
+
+export const checkAssignee = (assigneeId) => {
+  if (assigneeId != null && !User.findByPk(assigneeId)) throw fieldError("assignee_id", "این کاربر وجود ندارد");
 };
 
 export const logActivity = (user, project_id, action, { task_id = null, ...meta } = {}) =>

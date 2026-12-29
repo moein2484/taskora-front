@@ -1,4 +1,4 @@
-import { accessibleProjects, checkAssignee, contains, isAdmin, loadProject, loadTask, logActivity, paginate } from "../access.js";
+import { checkAssignee, contains, findOwnTask, findProject, findTask, logActivity, paginate } from "../access.js";
 import { Comment, Tag, Task, TaskTag } from "../db.js";
 import { AppError, fieldError } from "../errors.js";
 import { commentItem, isOverdue, taskDetail, taskItem, taskTags, userBrief } from "../serializers.js";
@@ -22,19 +22,19 @@ const setStatus = (user, task, status) => {
   logActivity(user, task.project_id, "task.status_changed", { task_id: task.id, from, to: status });
 };
 
-const setAssignee = (user, project, task, assignee_id) => {
+const setAssignee = (user, task, assignee_id) => {
   if (assignee_id === undefined || assignee_id === task.assignee_id) return;
-  checkAssignee(project, assignee_id);
+  checkAssignee(assignee_id);
   Task.update(task, { assignee_id });
   const person = assignee_id && userBrief(assignee_id);
-  logActivity(user, project.id, person ? "task.assigned" : "task.unassigned", {
+  logActivity(user, task.project_id, person ? "task.assigned" : "task.unassigned", {
     task_id: task.id,
     ...(person && { name: `${person.first_name} ${person.last_name}` }),
   });
 };
 
 const notFound = [404, "تسک پیدا نشد"];
-const forbidden = [403, "بدون دسترسی به پروژه"];
+const forbidden = [403, "مسئول تسک نیستید"];
 
 export default [
   {
@@ -49,12 +49,10 @@ export default [
     errors: [[400, "پارامتر نامعتبر"]],
     sample: { query: { status: "in_progress", priority: "high", tag_ids: "1", sort: "due_date", order: "asc", limit: 2 } },
     handler: ({ user, query }) => {
-      const projectIds = new Set(accessibleProjects(user).map((project) => project.id));
       const tagIds = query.tag_ids?.split(",").map(Number) ?? [];
       const assignee = query.assignee_id === "me" ? user.id : query.assignee_id === "none" ? null : Number(query.assignee_id);
       const rows = Task.findAll({
         where: (task) =>
-          projectIds.has(task.project_id) &&
           (!query.project_id || task.project_id === query.project_id) &&
           (!query.status || task.status === query.status) &&
           (!query.priority || task.priority === query.priority) &&
@@ -72,23 +70,23 @@ export default [
   {
     method: "GET", path: "/task/project/:projectId", summary: "همه‌ی تسک‌های یک پروژه", backend: "partial",
     note: "بک‌اند فعلی تسک خام برمی‌گرداند؛ project، assignee، tags و comments_count را با include اضافه کنید.",
-    errors: [forbidden, [404, "پروژه پیدا نشد"]],
+    errors: [[404, "پروژه پیدا نشد"]],
     sample: { params: { projectId: 6 } },
-    handler: ({ user, params }) => {
-      const project = loadProject(params.projectId, user);
+    handler: ({ params }) => {
+      const project = findProject(params.projectId);
       const tasks = Task.findAll({ where: { project_id: project.id } }).map(taskItem);
       return { status: 200, body: { message: "تسک‌ها با موفقیت دریافت شدند", tasks } };
     },
   },
   {
-    method: "POST", path: "/task", summary: "ساخت تسک در پروژه", backend: "partial",
-    note: "بک‌اند فعلی assignee_id ارسالی را نادیده می‌گیرد و سازنده را مسئول می‌کند.",
+    method: "POST", path: "/task", summary: "ساخت تسک در هر پروژه‌ای برای هر عضو تیم", backend: "partial",
+    note: "بک‌اند فعلی فقط به سازنده‌ی پروژه اجازه می‌دهد و assignee_id ارسالی را نادیده می‌گیرد.",
     bodySchema: createTaskSchema,
-    errors: [[400, "ورودی نامعتبر یا مسئول غیرعضو"], forbidden, [404, "پروژه پیدا نشد"]],
+    errors: [[400, "ورودی نامعتبر"], [404, "پروژه پیدا نشد"]],
     sample: { body: { title: "تست بار صفحه‌ی امتیاز", project_id: 6, priority: "high", due_date: "2027-02-10", assignee_id: 2 } },
     handler: ({ user, body }) => {
-      const project = loadProject(body.project_id, user);
-      checkAssignee(project, body.assignee_id);
+      const project = findProject(body.project_id);
+      checkAssignee(body.assignee_id);
       const task = Task.create({
         title: body.title, description: body.description ?? null, status: body.status ?? "todo",
         priority: body.priority ?? "medium", due_date: body.due_date || null,
@@ -99,43 +97,40 @@ export default [
     },
   },
   {
-    method: "GET", path: "/task/:id", summary: "جزئیات تسک: پروژه و مالک، مسئول، تگ‌ها، کامنت‌ها و نویسنده‌ها", backend: "todo",
-    errors: [forbidden, notFound],
+    method: "GET", path: "/task/:id", summary: "جزئیات تسک: پروژه و سازنده‌اش، مسئول، تگ‌ها، کامنت‌ها و نویسنده‌ها", backend: "todo",
+    errors: [notFound],
     sample: { params: { id: 11 } },
-    handler: ({ user, params }) => ({ status: 200, body: { task: taskDetail(loadTask(params.id, user).task) } }),
+    handler: ({ params }) => ({ status: 200, body: { task: taskDetail(findTask(params.id)) } }),
   },
   {
-    method: "PATCH", path: "/task/:id", summary: "ویرایش تسک", backend: "partial",
-    note: "بک‌اند فعلی فقط به مسئول تسک اجازه می‌دهد، assignee_id را تغییر نمی‌دهد و برای تسک ناموجود 409 می‌دهد.",
+    method: "PATCH", path: "/task/:id", summary: "ویرایش تسک (مسئول تسک؛ تسک بدون مسئول برای همه باز است)", backend: "partial",
+    note: "بک‌اند فعلی assignee_id را تغییر نمی‌دهد، تسک بدون مسئول را برای همه می‌بندد و برای تسک ناموجود 409 می‌دهد.",
     bodySchema: updateTaskSchema,
-    errors: [[400, "ورودی نامعتبر یا مسئول غیرعضو"], forbidden, notFound],
+    errors: [[400, "ورودی نامعتبر"], forbidden, notFound],
     sample: { params: { id: 11 }, body: { priority: "medium", due_date: "2027-01-20" } },
     handler: ({ user, params, body }) => {
-      const { task, project } = loadTask(params.id, user);
+      const task = findOwnTask(params.id, user);
       const { status, assignee_id, ...fields } = body;
-      setAssignee(user, project, task, assignee_id); // validates first, so a rejected request changes nothing
+      setAssignee(user, task, assignee_id); // validates first, so a rejected request changes nothing
       setStatus(user, task, status);
       if (Object.keys(fields).length) {
         if (fields.due_date === "") fields.due_date = null;
         Task.update(task, fields);
-        logActivity(user, project.id, "task.updated", { task_id: task.id });
+        logActivity(user, task.project_id, "task.updated", { task_id: task.id });
       }
       return { status: 200, body: { message: "تسک با موفقیت ویرایش شد", task: taskItem(task) } };
     },
   },
   {
-    method: "DELETE", path: "/task/:id", summary: "حذف نرم تسک (مسئول تسک، مالک پروژه یا مدیر)", backend: "partial",
-    note: "بک‌اند فعلی فقط به مسئول تسک اجازه می‌دهد و برای تسک ناموجود 409 می‌دهد.",
-    errors: [[403, "اجازه‌ی حذف ندارید"], notFound],
+    method: "DELETE", path: "/task/:id", summary: "حذف نرم تسک (مسئول تسک)", backend: "partial",
+    note: "بک‌اند فعلی برای تسک ناموجود 409 می‌دهد.",
+    errors: [forbidden, notFound],
     sample: { params: { id: 11 } },
     handler: ({ user, params }) => {
-      const { task, project } = loadTask(params.id, user);
-      if (!isAdmin(user) && project.user_id !== user.id && task.assignee_id !== user.id) {
-        throw new AppError("فقط مسئول تسک یا مالک پروژه می‌تواند آن را حذف کند", 403);
-      }
+      const task = findOwnTask(params.id, user);
       Comment.destroy({ where: { task_id: task.id } });
       const result = Task.destroy({ where: { id: task.id } });
-      logActivity(user, project.id, "task.deleted", { task_id: task.id });
+      logActivity(user, task.project_id, "task.deleted", { task_id: task.id });
       return { status: 200, body: { message: "تسک با موفقیت حذف شد", result } };
     },
   },
@@ -145,19 +140,19 @@ export default [
     errors: [[400, "وضعیت نامعتبر"], forbidden, notFound],
     sample: { params: { id: 11 }, body: { status: "done" } },
     handler: ({ user, params, body }) => {
-      const { task } = loadTask(params.id, user);
+      const task = findOwnTask(params.id, user);
       setStatus(user, task, body.status);
       return { status: 200, body: { message: "وضعیت تسک تغییر کرد", task: taskItem(task) } };
     },
   },
   {
-    method: "PATCH", path: "/task/:id/assign", summary: "تخصیص تسک به عضو پروژه؛ null مسئول را حذف می‌کند", backend: "todo",
+    method: "PATCH", path: "/task/:id/assign", summary: "تخصیص تسک به یکی از اعضای تیم؛ null مسئول را حذف می‌کند", backend: "todo",
     bodySchema: assignSchema,
-    errors: [[400, "کاربر عضو پروژه نیست"], forbidden, notFound],
+    errors: [[400, "کاربر وجود ندارد"], forbidden, notFound],
     sample: { params: { id: 11 }, body: { assignee_id: 8 } },
     handler: ({ user, params, body }) => {
-      const { task, project } = loadTask(params.id, user);
-      setAssignee(user, project, task, body.assignee_id);
+      const task = findOwnTask(params.id, user);
+      setAssignee(user, task, body.assignee_id);
       return { status: 200, body: { message: "مسئول تسک تغییر کرد", task: taskItem(task) } };
     },
   },
@@ -167,13 +162,13 @@ export default [
     errors: [[400, "تگ وجود ندارد"], forbidden, notFound, [409, "تگ از قبل روی تسک هست"]],
     sample: { params: { id: 11 }, body: { tag_id: 8 } },
     handler: ({ user, params, body }) => {
-      const { task, project } = loadTask(params.id, user);
+      const task = findOwnTask(params.id, user);
       const tag = Tag.findByPk(body.tag_id);
       if (!tag) throw fieldError("tag_id", "این تگ وجود ندارد");
       const link = { task_id: task.id, tag_id: tag.id };
       if (TaskTag.findOne({ where: link })) throw new AppError("این تگ از قبل به تسک اضافه شده است", 409);
       TaskTag.create(link);
-      logActivity(user, project.id, "task.tag_added", { task_id: task.id, name: tag.name });
+      logActivity(user, task.project_id, "task.tag_added", { task_id: task.id, name: tag.name });
       return { status: 201, body: { message: "تگ اضافه شد", tags: taskTags(task.id) } };
     },
   },
@@ -182,32 +177,32 @@ export default [
     errors: [forbidden, [404, "تسک یا تگ پیدا نشد"]],
     sample: { params: { id: 11, tagId: 1 } },
     handler: ({ user, params }) => {
-      const { task, project } = loadTask(params.id, user);
+      const task = findOwnTask(params.id, user);
       const tag_id = Number(params.tagId);
       if (!TaskTag.destroy({ where: { task_id: task.id, tag_id } })) throw new AppError("این تگ روی تسک نیست", 404);
-      logActivity(user, project.id, "task.tag_removed", { task_id: task.id, name: Tag.findByPk(tag_id)?.name });
+      logActivity(user, task.project_id, "task.tag_removed", { task_id: task.id, name: Tag.findByPk(tag_id)?.name });
       return { status: 200, body: { message: "تگ حذف شد", tags: taskTags(task.id) } };
     },
   },
   {
     method: "GET", path: "/task/:id/comments", summary: "کامنت‌های تسک با اطلاعات نویسنده", backend: "todo",
-    errors: [forbidden, notFound],
+    errors: [notFound],
     sample: { params: { id: 11 } },
-    handler: ({ user, params }) => {
-      const { task } = loadTask(params.id, user);
+    handler: ({ params }) => {
+      const task = findTask(params.id);
       return { status: 200, body: { comments: Comment.findAll({ where: { task_id: task.id } }).map(commentItem) } };
     },
   },
   {
-    method: "POST", path: "/task/:id/comments", summary: "ثبت کامنت روی تسک", backend: "todo",
+    method: "POST", path: "/task/:id/comments", summary: "ثبت کامنت روی هر تسکی", backend: "todo",
     note: "نویسنده همیشه کاربر واردشده است و از body خوانده نمی‌شود.",
     bodySchema: commentSchema,
-    errors: [[400, "متن خالی"], forbidden, notFound],
+    errors: [[400, "متن خالی"], notFound],
     sample: { params: { id: 11 }, body: { content: "تست شد و آماده‌ی انتشار است." } },
     handler: ({ user, params, body }) => {
-      const { task, project } = loadTask(params.id, user);
+      const task = findTask(params.id);
       const comment = Comment.create({ content: body.content, task_id: task.id, user_id: user.id });
-      logActivity(user, project.id, "comment.created", { task_id: task.id });
+      logActivity(user, task.project_id, "comment.created", { task_id: task.id });
       return { status: 201, body: { message: "کامنت ثبت شد", comment: commentItem(comment) } };
     },
   },

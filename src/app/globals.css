@@ -2,29 +2,45 @@
 
 @theme {
   --font-sans: "Vazirmatn Variable", system-ui, sans-serif;
-  --color-plane: #f4f6f8;
+
+  --color-plane: #f1f4f9;
   --color-surface: #ffffff;
-  --color-ink: #16202b;
-  --color-muted: #566270;
-  --color-line: #dfe4ea;
-  --color-accent: #1b5fb4;
-  --color-accent-soft: #e6effa;
-  --color-danger: #b42324;
-  --color-danger-soft: #fcebea;
-  --color-todo: #a3acb8;
+  --color-soft: #f6f8fc;
+  --color-ink: #172036;
+  --color-muted: #5d687e;
+  --color-line: #e3e8f1;
+  --color-navy: #131c35;
+  --color-navy-soft: #222d4d;
+
+  --color-accent: #2b55d9;
+  --color-accent-dark: #2145b4;
+  --color-accent-soft: #e8eefe;
+
+  --color-todo: #8c97ab;
+  --color-todo-soft: #eaeef4;
+  --color-todo-ink: #465166;
   --color-progress: #257de0;
+  --color-progress-soft: #e2eefc;
+  --color-progress-ink: #17529a;
   --color-done: #00b894;
+  --color-done-soft: #d9f5ee;
+  --color-done-ink: #04624f;
+  --color-warn-soft: #fdf0d6;
+  --color-warn-ink: #835000;
+  --color-danger: #c22f35;
+  --color-danger-soft: #fdeaea;
+
+  --shadow-card: 0 1px 2px rgb(23 32 54 / 0.05), 0 6px 20px -8px rgb(23 32 54 / 0.1);
+  --shadow-float: 0 12px 40px -8px rgb(23 32 54 / 0.28);
 }
 
 @layer base {
   html { color-scheme: light; }
-  body { background: var(--color-plane); color: var(--color-ink); line-height: 1.75; }
-  button:not(:disabled), select, summary { cursor: pointer; }
-  select {
-    appearance: none;
-    background: var(--color-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23566270' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat left 0.625rem center;
-  }
+  body { background: var(--color-plane); color: var(--color-ink); }
+  button:not(:disabled), summary { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  ::selection { background: #cfdcfd; }
+  * { scrollbar-width: thin; scrollbar-color: #c6cedd transparent; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -11,13 +11,12 @@
   "response": {
    "message": "با موفقیت ثبت نام کردید",
    "user": {
+    "id": 9,
     "first_name": "لیلا",
     "last_name": "نادری",
     "email": "leila@example.com",
-    "role": "member",
-    "id": 9,
-    "createdAt": "2026-12-29T18:21:44.368Z",
-    "updatedAt": "2026-12-29T18:21:44.368Z"
+    "createdAt": "2026-12-29T18:38:03.570Z",
+    "updatedAt": "2026-12-29T18:38:03.570Z"
    },
    "accessToken": "<token>",
    "refreshToken": "<token>"
@@ -26,7 +25,7 @@
  "POST /auth/login": {
   "example": "POST /api/auth/login",
   "body": {
-   "email": "admin@taskora.dev",
+   "email": "niloufar@taskora.dev",
    "password": "Taskora@123"
   },
   "status": 200,
@@ -36,8 +35,7 @@
     "id": 1,
     "first_name": "نیلوفر",
     "last_name": "شریفی",
-    "email": "admin@taskora.dev",
-    "role": "admin",
+    "email": "niloufar@taskora.dev",
     "createdAt": "2026-10-30T06:30:00.000Z",
     "updatedAt": "2026-10-30T06:30:00.000Z"
    },
@@ -71,8 +69,7 @@
     "id": 1,
     "first_name": "نیلوفر",
     "last_name": "شریفی",
-    "email": "admin@taskora.dev",
-    "role": "admin",
+    "email": "niloufar@taskora.dev",
     "createdAt": "2026-10-30T06:30:00.000Z",
     "updatedAt": "2026-10-30T06:30:00.000Z",
     "stats": {
@@ -98,10 +95,9 @@
     "id": 1,
     "first_name": "نیلوفر",
     "last_name": "شریفی",
-    "email": "admin@taskora.dev",
-    "role": "admin",
+    "email": "niloufar@taskora.dev",
     "createdAt": "2026-10-30T06:30:00.000Z",
-    "updatedAt": "2026-12-29T18:21:45.175Z",
+    "updatedAt": "2026-12-29T18:38:04.343Z",
     "stats": {
      "total": 0,
      "todo": 0,
@@ -171,7 +167,7 @@
     {
      "id": 19,
      "title": "کندی گزارش سالانه",
-     "description": "کندی گزارش سالانه در پروژه‌ی «سامانه‌ی گزارش فروش». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.",
+     "description": "کندی گزارش سالانه در پروژه‌ی «سامانه‌ی گزارش فروش». معیار پذیرش: در محیط آزمایشی بررسی و توسط سازنده‌ی پروژه تأیید شود.",
      "status": "in_progress",
      "priority": "high",
      "due_date": "2026-12-24",
@@ -183,7 +179,8 @@
      "is_overdue": true,
      "project": {
       "id": 3,
-      "title": "سامانه‌ی گزارش فروش"
+      "title": "سامانه‌ی گزارش فروش",
+      "user_id": 1
      },
      "assignee": {
       "id": 2,
@@ -203,7 +200,7 @@
     {
      "id": 12,
      "title": "ارسال پیامک یادآوری",
-     "description": "ارسال پیامک یادآوری در پروژه‌ی «اپلیکیشن رزرو کلینیک». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.",
+     "description": "ارسال پیامک یادآوری در پروژه‌ی «اپلیکیشن رزرو کلینیک». معیار پذیرش: در محیط آزمایشی بررسی و توسط سازنده‌ی پروژه تأیید شود.",
      "status": "in_progress",
      "priority": "medium",
      "due_date": "2026-12-25",
@@ -215,7 +212,8 @@
      "is_overdue": true,
      "project": {
       "id": 2,
-      "title": "اپلیکیشن رزرو کلینیک"
+      "title": "اپلیکیشن رزرو کلینیک",
+      "user_id": 3
      },
      "assignee": {
       "id": 8,
@@ -349,7 +347,7 @@
       "last_name": "فرهمند",
       "email": "sina@taskora.dev"
      },
-     "members_count": 2,
+     "members_count": 3,
      "stats": {
       "total": 5,
       "todo": 2,
@@ -371,7 +369,7 @@
       "id": 1,
       "first_name": "نیلوفر",
       "last_name": "شریفی",
-      "email": "admin@taskora.dev"
+      "email": "niloufar@taskora.dev"
      },
      "members_count": 3,
      "stats": {
@@ -406,14 +404,14 @@
     "description": "توضیح کوتاه",
     "user_id": 1,
     "id": 7,
-    "createdAt": "2026-12-29T18:21:45.869Z",
-    "updatedAt": "2026-12-29T18:21:45.869Z",
+    "createdAt": "2026-12-29T18:38:05.061Z",
+    "updatedAt": "2026-12-29T18:38:05.061Z",
     "deletedAt": null,
     "owner": {
      "id": 1,
      "first_name": "نیلوفر",
      "last_name": "شریفی",
-     "email": "admin@taskora.dev"
+     "email": "niloufar@taskora.dev"
     },
     "members_count": 0,
     "stats": {
@@ -446,7 +444,7 @@
      "last_name": "فرهمند",
      "email": "sina@taskora.dev"
     },
-    "members_count": 2,
+    "members_count": 3,
     "stats": {
      "total": 5,
      "todo": 2,
@@ -457,18 +455,17 @@
     },
     "members": [
      {
-      "id": 2,
-      "first_name": "آرش",
-      "last_name": "کاویانی",
-      "email": "arash@taskora.dev",
-      "joinedAt": "2026-12-21T06:46:00.000Z",
+      "id": 6,
+      "first_name": "سینا",
+      "last_name": "فرهمند",
+      "email": "sina@taskora.dev",
       "stats": {
-       "total": 2,
-       "todo": 1,
-       "in_progress": 1,
-       "done": 0,
+       "total": 1,
+       "todo": 0,
+       "in_progress": 0,
+       "done": 1,
        "overdue": 0,
-       "progress": 0
+       "progress": 100
       }
      }
     ],
@@ -476,7 +473,7 @@
      {
       "id": 38,
       "title": "صفحه‌ی تاریخچه‌ی امتیاز",
-      "description": "صفحه‌ی تاریخچه‌ی امتیاز در پروژه‌ی «باشگاه مشتریان». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.",
+      "description": "صفحه‌ی تاریخچه‌ی امتیاز در پروژه‌ی «باشگاه مشتریان». معیار پذیرش: در محیط آزمایشی بررسی و توسط سازنده‌ی پروژه تأیید شود.",
       "status": "todo",
       "priority": "low",
       "due_date": "2027-01-17",
@@ -488,7 +485,8 @@
       "is_overdue": false,
       "project": {
        "id": 6,
-       "title": "باشگاه مشتریان"
+       "title": "باشگاه مشتریان",
+       "user_id": 6
       },
       "assignee": null,
       "tags": [
@@ -540,7 +538,7 @@
     "description": "امتیازدهی خرید، سطح‌بندی مشتری و کد تخفیف اختصاصی.",
     "user_id": 6,
     "createdAt": "2026-12-20T07:03:00.000Z",
-    "updatedAt": "2026-12-29T18:21:46.123Z",
+    "updatedAt": "2026-12-29T18:38:05.355Z",
     "deletedAt": null,
     "owner": {
      "id": 6,
@@ -548,7 +546,7 @@
      "last_name": "فرهمند",
      "email": "sina@taskora.dev"
     },
-    "members_count": 2,
+    "members_count": 3,
     "stats": {
      "total": 5,
      "todo": 2,
@@ -569,96 +567,6 @@
    "result": 1
   }
  },
- "GET /project/:projectId/members": {
-  "example": "GET /api/project/6/members",
-  "body": null,
-  "status": 200,
-  "response": {
-   "members": [
-    {
-     "id": 2,
-     "first_name": "آرش",
-     "last_name": "کاویانی",
-     "email": "arash@taskora.dev",
-     "joinedAt": "2026-12-21T06:46:00.000Z",
-     "stats": {
-      "total": 2,
-      "todo": 1,
-      "in_progress": 1,
-      "done": 0,
-      "overdue": 0,
-      "progress": 0
-     }
-    },
-    {
-     "id": 5,
-     "first_name": "الهام",
-     "last_name": "صادقیان",
-     "email": "elham@taskora.dev",
-     "joinedAt": "2026-12-21T06:46:00.000Z",
-     "stats": {
-      "total": 1,
-      "todo": 0,
-      "in_progress": 1,
-      "done": 0,
-      "overdue": 0,
-      "progress": 0
-     }
-    }
-   ]
-  }
- },
- "POST /project/:projectId/members": {
-  "example": "POST /api/project/6/members",
-  "body": {
-   "user_id": 8
-  },
-  "status": 201,
-  "response": {
-   "message": "عضو اضافه شد",
-   "members": [
-    {
-     "id": 2,
-     "first_name": "آرش",
-     "last_name": "کاویانی",
-     "email": "arash@taskora.dev",
-     "joinedAt": "2026-12-21T06:46:00.000Z",
-     "stats": {
-      "total": 2,
-      "todo": 1,
-      "in_progress": 1,
-      "done": 0,
-      "overdue": 0,
-      "progress": 0
-     }
-    },
-    {
-     "id": 5,
-     "first_name": "الهام",
-     "last_name": "صادقیان",
-     "email": "elham@taskora.dev",
-     "joinedAt": "2026-12-21T06:46:00.000Z",
-     "stats": {
-      "total": 1,
-      "todo": 0,
-      "in_progress": 1,
-      "done": 0,
-      "overdue": 0,
-      "progress": 0
-     }
-    }
-   ]
-  }
- },
- "DELETE /project/:projectId/members/:userId": {
-  "example": "DELETE /api/project/6/members/5",
-  "body": null,
-  "status": 200,
-  "response": {
-   "message": "عضو از پروژه حذف شد",
-   "result": 1
-  }
- },
  "GET /task": {
   "example": "GET /api/task?status=in_progress&priority=high&tag_ids=1&sort=due_date&order=asc&limit=2",
   "body": null,
@@ -668,7 +576,7 @@
     {
      "id": 3,
      "title": "اتصال درگاه پرداخت آزمایشی",
-     "description": "اتصال درگاه پرداخت آزمایشی در پروژه‌ی «بازطراحی فروشگاه آنلاین». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.",
+     "description": "اتصال درگاه پرداخت آزمایشی در پروژه‌ی «بازطراحی فروشگاه آنلاین». معیار پذیرش: در محیط آزمایشی بررسی و توسط سازنده‌ی پروژه تأیید شود.",
      "status": "in_progress",
      "priority": "high",
      "due_date": "2026-12-27",
@@ -680,7 +588,8 @@
      "is_overdue": true,
      "project": {
       "id": 1,
-      "title": "بازطراحی فروشگاه آنلاین"
+      "title": "بازطراحی فروشگاه آنلاین",
+      "user_id": 2
      },
      "assignee": {
       "id": 4,
@@ -700,7 +609,7 @@
     {
      "id": 11,
      "title": "جلوگیری از رزرو هم‌زمان یک نوبت",
-     "description": "جلوگیری از رزرو هم‌زمان یک نوبت در پروژه‌ی «اپلیکیشن رزرو کلینیک». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.",
+     "description": "جلوگیری از رزرو هم‌زمان یک نوبت در پروژه‌ی «اپلیکیشن رزرو کلینیک». معیار پذیرش: در محیط آزمایشی بررسی و توسط سازنده‌ی پروژه تأیید شود.",
      "status": "in_progress",
      "priority": "high",
      "due_date": "2026-12-30",
@@ -712,7 +621,8 @@
      "is_overdue": false,
      "project": {
       "id": 2,
-      "title": "اپلیکیشن رزرو کلینیک"
+      "title": "اپلیکیشن رزرو کلینیک",
+      "user_id": 3
      },
      "assignee": {
       "id": 2,
@@ -748,7 +658,7 @@
     {
      "id": 34,
      "title": "تعریف قوانین امتیازدهی",
-     "description": "تعریف قوانین امتیازدهی در پروژه‌ی «باشگاه مشتریان». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.",
+     "description": "تعریف قوانین امتیازدهی در پروژه‌ی «باشگاه مشتریان». معیار پذیرش: در محیط آزمایشی بررسی و توسط سازنده‌ی پروژه تأیید شود.",
      "status": "done",
      "priority": "medium",
      "due_date": "2026-12-28",
@@ -760,7 +670,8 @@
      "is_overdue": false,
      "project": {
       "id": 6,
-      "title": "باشگاه مشتریان"
+      "title": "باشگاه مشتریان",
+      "user_id": 6
      },
      "assignee": {
       "id": 6,
@@ -780,7 +691,7 @@
     {
      "id": 35,
      "title": "جدول تراکنش‌های امتیاز",
-     "description": "جدول تراکنش‌های امتیاز در پروژه‌ی «باشگاه مشتریان». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.",
+     "description": "جدول تراکنش‌های امتیاز در پروژه‌ی «باشگاه مشتریان». معیار پذیرش: در محیط آزمایشی بررسی و توسط سازنده‌ی پروژه تأیید شود.",
      "status": "in_progress",
      "priority": "high",
      "due_date": "2027-01-01",
@@ -792,7 +703,8 @@
      "is_overdue": false,
      "project": {
       "id": 6,
-      "title": "باشگاه مشتریان"
+      "title": "باشگاه مشتریان",
+      "user_id": 6
      },
      "assignee": {
       "id": 2,
@@ -833,13 +745,14 @@
     "project_id": 6,
     "assignee_id": 2,
     "id": 39,
-    "createdAt": "2026-12-29T18:21:47.098Z",
-    "updatedAt": "2026-12-29T18:21:47.098Z",
+    "createdAt": "2026-12-29T18:38:05.859Z",
+    "updatedAt": "2026-12-29T18:38:05.859Z",
     "deletedAt": null,
     "is_overdue": false,
     "project": {
      "id": 6,
-     "title": "باشگاه مشتریان"
+     "title": "باشگاه مشتریان",
+     "user_id": 6
     },
     "assignee": {
      "id": 2,
@@ -860,7 +773,7 @@
    "task": {
     "id": 11,
     "title": "جلوگیری از رزرو هم‌زمان یک نوبت",
-    "description": "جلوگیری از رزرو هم‌زمان یک نوبت در پروژه‌ی «اپلیکیشن رزرو کلینیک». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.",
+    "description": "جلوگیری از رزرو هم‌زمان یک نوبت در پروژه‌ی «اپلیکیشن رزرو کلینیک». معیار پذیرش: در محیط آزمایشی بررسی و توسط سازنده‌ی پروژه تأیید شود.",
     "status": "in_progress",
     "priority": "high",
     "due_date": "2026-12-30",
@@ -950,19 +863,20 @@
    "task": {
     "id": 11,
     "title": "جلوگیری از رزرو هم‌زمان یک نوبت",
-    "description": "جلوگیری از رزرو هم‌زمان یک نوبت در پروژه‌ی «اپلیکیشن رزرو کلینیک». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.",
+    "description": "جلوگیری از رزرو هم‌زمان یک نوبت در پروژه‌ی «اپلیکیشن رزرو کلینیک». معیار پذیرش: در محیط آزمایشی بررسی و توسط سازنده‌ی پروژه تأیید شود.",
     "status": "in_progress",
     "priority": "medium",
     "due_date": "2027-01-20",
     "project_id": 2,
     "assignee_id": 2,
     "createdAt": "2026-11-25T06:08:00.000Z",
-    "updatedAt": "2026-12-29T18:21:47.364Z",
+    "updatedAt": "2026-12-29T18:38:06.116Z",
     "deletedAt": null,
     "is_overdue": false,
     "project": {
      "id": 2,
-     "title": "اپلیکیشن رزرو کلینیک"
+     "title": "اپلیکیشن رزرو کلینیک",
+     "user_id": 3
     },
     "assignee": {
      "id": 2,
@@ -1001,19 +915,20 @@
    "task": {
     "id": 11,
     "title": "جلوگیری از رزرو هم‌زمان یک نوبت",
-    "description": "جلوگیری از رزرو هم‌زمان یک نوبت در پروژه‌ی «اپلیکیشن رزرو کلینیک». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.",
+    "description": "جلوگیری از رزرو هم‌زمان یک نوبت در پروژه‌ی «اپلیکیشن رزرو کلینیک». معیار پذیرش: در محیط آزمایشی بررسی و توسط سازنده‌ی پروژه تأیید شود.",
     "status": "done",
     "priority": "high",
     "due_date": "2026-12-30",
     "project_id": 2,
     "assignee_id": 2,
     "createdAt": "2026-11-25T06:08:00.000Z",
-    "updatedAt": "2026-12-29T18:21:47.620Z",
+    "updatedAt": "2026-12-29T18:38:06.398Z",
     "deletedAt": null,
     "is_overdue": false,
     "project": {
      "id": 2,
-     "title": "اپلیکیشن رزرو کلینیک"
+     "title": "اپلیکیشن رزرو کلینیک",
+     "user_id": 3
     },
     "assignee": {
      "id": 2,
@@ -1043,19 +958,20 @@
    "task": {
     "id": 11,
     "title": "جلوگیری از رزرو هم‌زمان یک نوبت",
-    "description": "جلوگیری از رزرو هم‌زمان یک نوبت در پروژه‌ی «اپلیکیشن رزرو کلینیک». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.",
+    "description": "جلوگیری از رزرو هم‌زمان یک نوبت در پروژه‌ی «اپلیکیشن رزرو کلینیک». معیار پذیرش: در محیط آزمایشی بررسی و توسط سازنده‌ی پروژه تأیید شود.",
     "status": "in_progress",
     "priority": "high",
     "due_date": "2026-12-30",
     "project_id": 2,
     "assignee_id": 8,
     "createdAt": "2026-11-25T06:08:00.000Z",
-    "updatedAt": "2026-12-29T18:21:47.748Z",
+    "updatedAt": "2026-12-29T18:38:06.540Z",
     "deletedAt": null,
     "is_overdue": false,
     "project": {
      "id": 2,
-     "title": "اپلیکیشن رزرو کلینیک"
+     "title": "اپلیکیشن رزرو کلینیک",
+     "user_id": 3
     },
     "assignee": {
      "id": 8,
@@ -1147,15 +1063,15 @@
     "content": "تست شد و آماده‌ی انتشار است.",
     "task_id": 11,
     "id": 60,
-    "createdAt": "2026-12-29T18:21:48.273Z",
-    "updatedAt": "2026-12-29T18:21:48.273Z",
+    "createdAt": "2026-12-29T18:38:07.119Z",
+    "updatedAt": "2026-12-29T18:38:07.119Z",
     "deletedAt": null,
-    "user_id": 1,
+    "user_id": 2,
     "author": {
-     "id": 1,
-     "first_name": "نیلوفر",
-     "last_name": "شریفی",
-     "email": "admin@taskora.dev"
+     "id": 2,
+     "first_name": "آرش",
+     "last_name": "کاویانی",
+     "email": "arash@taskora.dev"
     }
    }
   }
@@ -1173,7 +1089,7 @@
     "content": "متن ویرایش‌شده",
     "task_id": 1,
     "createdAt": "2026-11-15T08:58:00.000Z",
-    "updatedAt": "2026-12-29T18:21:48.400Z",
+    "updatedAt": "2026-12-29T18:38:07.265Z",
     "deletedAt": null,
     "user_id": 3,
     "author": {
@@ -1232,8 +1148,8 @@
     "name": "فوری",
     "color": "#BE123C",
     "id": 9,
-    "createdAt": "2026-12-29T18:21:48.796Z",
-    "updatedAt": "2026-12-29T18:21:48.796Z",
+    "createdAt": "2026-12-29T18:38:07.682Z",
+    "updatedAt": "2026-12-29T18:38:07.682Z",
     "tasks_count": 0
    }
   }
@@ -1251,7 +1167,7 @@
     "name": "باگ",
     "color": "#DC2626",
     "createdAt": "2026-11-04T07:05:00.000Z",
-    "updatedAt": "2026-12-29T18:21:48.922Z",
+    "updatedAt": "2026-12-29T18:38:07.815Z",
     "tasks_count": 3
    }
   }
@@ -1275,8 +1191,7 @@
      "id": 1,
      "first_name": "نیلوفر",
      "last_name": "شریفی",
-     "email": "admin@taskora.dev",
-     "role": "admin",
+     "email": "niloufar@taskora.dev",
      "createdAt": "2026-10-30T06:30:00.000Z",
      "updatedAt": "2026-10-30T06:30:00.000Z",
      "projects_count": 2,
@@ -1294,7 +1209,6 @@
      "first_name": "آرش",
      "last_name": "کاویانی",
      "email": "arash@taskora.dev",
-     "role": "member",
      "createdAt": "2026-10-31T07:13:00.000Z",
      "updatedAt": "2026-10-31T07:13:00.000Z",
      "projects_count": 4,
@@ -1326,7 +1240,6 @@
     "first_name": "کیان",
     "last_name": "مرادی",
     "email": "kian@taskora.dev",
-    "role": "member",
     "createdAt": "2026-11-06T06:31:00.000Z",
     "updatedAt": "2026-11-06T06:31:00.000Z",
     "projects_count": 2,
@@ -1368,7 +1281,7 @@
      {
       "id": 12,
       "title": "ارسال پیامک یادآوری",
-      "description": "ارسال پیامک یادآوری در پروژه‌ی «اپلیکیشن رزرو کلینیک». معیار پذیرش: در محیط آزمایشی بررسی و توسط مالک پروژه تأیید شود.",
+      "description": "ارسال پیامک یادآوری در پروژه‌ی «اپلیکیشن رزرو کلینیک». معیار پذیرش: در محیط آزمایشی بررسی و توسط سازنده‌ی پروژه تأیید شود.",
       "status": "in_progress",
       "priority": "medium",
       "due_date": "2026-12-25",
@@ -1380,7 +1293,8 @@
       "is_overdue": true,
       "project": {
        "id": 2,
-       "title": "اپلیکیشن رزرو کلینیک"
+       "title": "اپلیکیشن رزرو کلینیک",
+       "user_id": 3
       },
       "assignee": {
        "id": 8,
@@ -1399,75 +1313,6 @@
      }
     ]
    }
-  }
- },
- "POST /user": {
-  "example": "POST /api/user",
-  "body": {
-   "first_name": "بهار",
-   "last_name": "اکبری",
-   "email": "bahar@example.com",
-   "password": "Bahar@12345",
-   "role": "member"
-  },
-  "status": 201,
-  "response": {
-   "message": "کاربر ساخته شد",
-   "user": {
-    "first_name": "بهار",
-    "last_name": "اکبری",
-    "email": "bahar@example.com",
-    "role": "member",
-    "id": 9,
-    "createdAt": "2026-12-29T18:21:49.498Z",
-    "updatedAt": "2026-12-29T18:21:49.498Z",
-    "projects_count": 0,
-    "stats": {
-     "total": 0,
-     "todo": 0,
-     "in_progress": 0,
-     "done": 0,
-     "overdue": 0,
-     "progress": 0
-    }
-   }
-  }
- },
- "PATCH /user/:id": {
-  "example": "PATCH /api/user/8",
-  "body": {
-   "role": "admin"
-  },
-  "status": 200,
-  "response": {
-   "message": "کاربر ویرایش شد",
-   "user": {
-    "id": 8,
-    "first_name": "کیان",
-    "last_name": "مرادی",
-    "email": "kian@taskora.dev",
-    "role": "admin",
-    "createdAt": "2026-11-06T06:31:00.000Z",
-    "updatedAt": "2026-12-29T18:21:49.630Z",
-    "projects_count": 2,
-    "stats": {
-     "total": 5,
-     "todo": 2,
-     "in_progress": 2,
-     "done": 1,
-     "overdue": 2,
-     "progress": 20
-    }
-   }
-  }
- },
- "DELETE /user/:id": {
-  "example": "DELETE /api/user/8",
-  "body": null,
-  "status": 200,
-  "response": {
-   "message": "کاربر حذف شد",
-   "result": 1
   }
  },
  "POST /mock/reset": {

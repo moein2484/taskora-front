@@ -6,7 +6,7 @@ import fs from "node:fs";
 
 const { groups } = await import("../src/mock/contract.js");
 const { dispatch } = await import("../src/mock/dispatch.js");
-const { resetDb, Comment, User } = await import("../src/mock/db.js");
+const { resetDb, Comment, Project, Task, User } = await import("../src/mock/db.js");
 
 const BACKEND = { ready: "آماده", partial: "نیازمند تکمیل", todo: "ساخته نشده", mock: "فقط Mock" };
 const login = (email) =>
@@ -33,6 +33,7 @@ let md = `# Taskora API
 
 - آدرس پایه: \`/api\`
 - احراز هویت: کوکی httpOnly با نام \`accessToken\`. به‌جز register، login و refresh همه‌ی مسیرها به ورود نیاز دارند و بدون آن \`401\` می‌دهند.
+- دسترسی: نقش وجود ندارد. همه‌ی اعضای تیم همه‌چیز را می‌بینند و هر کس فقط پروژه‌ی خودش، تسک‌هایی که مسئولشان است، کامنت خودش و پروفایل خودش را تغییر می‌دهد. تسک بدون مسئول برای همه باز است.
 - خطای اعتبارسنجی: \`400\` با \`{ status, message, errors: [{ field, message }] }\`
 - بقیه‌ی خطاها: \`{ status, message }\`
 
@@ -48,7 +49,12 @@ for (const group of groups) {
   for (const route of group.routes) {
     resetDb();
     const { params = {}, query = {}, body, asAuthor } = route.sample ?? {};
-    const email = asAuthor ? User.findByPk(Comment.findByPk(params.id).user_id).email : "admin@taskora.dev";
+    // Sign in as whoever is allowed to run the sample
+    const ownerId = asAuthor
+      ? Comment.findByPk(params.id).user_id
+      : route.path.startsWith("/task/:id") ? Task.findByPk(params.id).assignee_id
+      : route.path === "/project/:projectId" ? Project.findByPk(params.projectId).user_id : 1;
+    const email = User.findByPk(ownerId).email;
     const path = route.path.replace(/:(\w+)/g, (_, name) => params[name]);
     const result = dispatch({ method: route.method, path, query, body, cookies: login(email) });
     if (result.status >= 400) throw new Error(`${route.method} ${path}: ${JSON.stringify(result.body)}`);

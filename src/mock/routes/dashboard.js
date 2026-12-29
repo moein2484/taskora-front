@@ -1,5 +1,5 @@
-import { accessibleProjects, loadProject } from "../access.js";
-import { Activity, ProjectMember, Task } from "../db.js";
+import { findProject } from "../access.js";
+import { Activity, Project, Task, User } from "../db.js";
 import { projectItem, recentActivities, taskItem, taskStats, today, userBrief } from "../serializers.js";
 import { dashboardQuery } from "../validators.js";
 
@@ -8,19 +8,20 @@ const DAY = 86_400_000;
 export default [
   {
     method: "GET", path: "/dashboard", summary: "آمار تجمیعی از پروژه‌ها، تسک‌ها، اعضا و فعالیت‌ها", backend: "todo",
-    note: "مدیر سیستم همه‌ی پروژه‌ها را می‌بیند؛ بقیه فقط پروژه‌هایی که مالک یا عضوشان هستند.",
     querySchema: dashboardQuery,
     query: [["project_id", "محدود کردن آمار به یک پروژه"], ["days", "بازه‌ی روند تکمیل: 7، 14 یا 30 (پیش‌فرض 14)"]],
-    errors: [[400, "پارامتر نامعتبر"], [403, "بدون دسترسی به پروژه"], [404, "پروژه پیدا نشد"]],
+    errors: [[400, "پارامتر نامعتبر"], [404, "پروژه پیدا نشد"]],
     sample: { query: { days: 7 } },
-    handler: ({ user, query }) => {
-      const projects = query.project_id ? [loadProject(query.project_id, user)] : accessibleProjects(user);
+    handler: ({ query }) => {
+      const projects = query.project_id ? [findProject(query.project_id)] : Project.findAll();
       const ids = new Set(projects.map((project) => project.id));
       const tasks = Task.findAll({ where: (task) => ids.has(task.project_id) });
       const stats = taskStats(tasks);
 
-      const people = new Set(projects.map((project) => project.user_id));
-      ProjectMember.findAll({ where: (row) => ids.has(row.project_id) }).forEach((row) => people.add(row.user_id));
+      // The whole team, or the people working on the selected project
+      const people = query.project_id
+        ? [...new Set(tasks.map((task) => task.assignee_id).filter(Boolean))]
+        : User.findAll().map((member) => member.id);
 
       // The latest move to "done" of each task that is still done
       const doneIds = new Set(tasks.filter((task) => task.status === "done").map((task) => task.id));
@@ -36,7 +37,7 @@ export default [
         body: {
           summary: {
             projects: projects.length,
-            members: people.size,
+            members: people.length,
             tasks: stats.total,
             open_tasks: stats.todo + stats.in_progress,
             overdue_tasks: stats.overdue,
@@ -56,7 +57,7 @@ export default [
             .filter((task) => task.is_overdue)
             .sort((a, b) => a.due_date.localeCompare(b.due_date))
             .slice(0, 5),
-          member_performance: [...people]
+          member_performance: people
             .map((id) => ({ user: userBrief(id), ...taskStats(tasks.filter((task) => task.assignee_id === id)) }))
             .sort((a, b) => b.done - a.done || b.total - a.total),
           project_progress: projects
